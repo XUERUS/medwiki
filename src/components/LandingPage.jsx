@@ -61,7 +61,7 @@ export default function LandingPage({
   return (
     <div className="space-y-12 pb-14 bg-white dark:bg-black text-black dark:text-white">
       {/* Hero Section: Black, White & Red */}
-      <section className="bg-black text-white py-16 sm:py-22 px-4 sm:px-6 border-b-4 border-black dark:border-white">
+      <section className="bg-black text-white py-16 sm:py-22 px-4 sm:px-6 border-b-4 border-red-600">
         <div className="max-w-5xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black dark:bg-white dark:text-black/15 border border-black dark:border-white text-neutral-300 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-black dark:text-white" />
@@ -102,7 +102,7 @@ export default function LandingPage({
             </div>
             <button
               type="submit"
-              className="px-6 py-3.5 rounded-xl bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white font-bold text-sm sm:text-base transition inline-flex items-center justify-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base transition inline-flex items-center justify-center gap-2"
             >
               Search Wiki
               <ArrowRight className="w-4 h-4" />
@@ -142,7 +142,7 @@ export default function LandingPage({
           <div className="bg-white dark:bg-neutral-950 rounded-2xl border-2 border-black dark:border-neutral-800 p-6 shadow-lg flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white">
-                <span className="w-2.5 h-2.5 rounded-full bg-black dark:bg-white dark:text-black animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
                 Live Global Births Today (UTC)
               </div>
               <div className="text-3xl sm:text-4xl font-black font-mono mt-2">
@@ -162,7 +162,7 @@ export default function LandingPage({
           <div className="bg-black text-white rounded-2xl border-2 border-black dark:border-white p-6 shadow-lg flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-300">
-                <span className="w-2.5 h-2.5 rounded-full bg-black dark:bg-white dark:text-black animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
                 Live Global Deaths Today (UTC)
               </div>
               <div className="text-3xl sm:text-4xl font-black font-mono mt-2">

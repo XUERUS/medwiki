@@ -184,7 +184,7 @@ export default function App() {
                 setEditSubmitted(false);
                 setShowEditModal(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-bold rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white transition"
             >
               <GitPullRequest className="w-4 h-4" />
               <span className="hidden sm:inline">Suggest Edit</span>
@@ -551,7 +551,7 @@ export default function App() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={loadCsvInPage}
-                      className="px-4 py-2 rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white text-xs font-bold transition"
+                      className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition"
                     >
                       {showCsvViewer ? "Hide Table" : "View Data in Page"}
                     </button>
@@ -683,7 +683,7 @@ export default function App() {
                   setEditSubmitted(false);
                   setShowEditModal(true);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white text-sm font-medium transition"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition"
               >
                 <GitPullRequest className="w-4 h-4" />
                 Submit Article or Data Update
@@ -758,7 +758,7 @@ export default function App() {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-sm font-medium rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white"
+                    className="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 hover:bg-red-700 text-white"
                   >
                     Submit for Peer Review
                   </button>
