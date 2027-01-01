@@ -175,17 +175,8 @@ export default function LandingPage({
                 1,000 people (~4.28/sec · UN WPP)
               </div>
             </div>
-            <div className="relative shrink-0">
-              <img
-                src={logoImg}
-                alt="MedWiki logo"
-                width={56}
-                height={56}
-                className="w-14 h-14 rounded-2xl object-cover bg-white border-2 border-black dark:border-neutral-700"
-              />
-              <span className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center border-2 border-white dark:border-neutral-950">
-                <Baby className="w-4 h-4" />
-              </span>
+            <div className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-green-600 flex items-center justify-center border-2 border-black dark:border-neutral-700">
+              <Baby className="w-14 h-14 sm:w-16 sm:h-16 text-white" strokeWidth={1.75} />
             </div>
           </div>
 
@@ -204,17 +195,8 @@ export default function LandingPage({
                 1,000 people (~1.93/sec · WHO)
               </div>
             </div>
-            <div className="relative shrink-0">
-              <img
-                src={logoImg}
-                alt="MedWiki logo"
-                width={56}
-                height={56}
-                className="w-14 h-14 rounded-2xl object-cover bg-white border-2 border-white"
-              />
-              <span className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center border-2 border-black">
-                <Skull className="w-4 h-4" />
-              </span>
+            <div className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white flex items-center justify-center border-2 border-white">
+              <Skull className="w-14 h-14 sm:w-16 sm:h-16 text-black" strokeWidth={1.75} />
             </div>
           </div>
         </div>
