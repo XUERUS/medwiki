@@ -44,10 +44,28 @@ export const TOP_DISEASES = [
 
 export const DOWNLOADED_DATASETS = [
   {
-    name: "Global Long-Run Birth Rate Dataset (1950–2023)",
-    format: "CSV (537 KB — Bundled Locally)",
+    name: "Global Crude Birth Rate (1950–2023)",
+    format: "CSV · 537 KB · 238 countries",
     source: "Our World in Data / UN WPP",
     path: "/data/global_birth_rate_owid.csv",
+  },
+  {
+    name: "Global Crude Death Rate (1950–2023)",
+    format: "CSV · 487 KB · 238 countries",
+    source: "Our World in Data / UN WPP",
+    path: "/data/global_death_rate_owid.csv",
+  },
+  {
+    name: "Global Life Expectancy at Birth (1950–2023)",
+    format: "CSV · 592 KB · 238 countries",
+    source: "Our World in Data / UN WPP",
+    path: "/data/global_life_expectancy_owid.csv",
+  },
+  {
+    name: "Global Population (10,000 BCE – 2023)",
+    format: "CSV · 1.6 MB · full history",
+    source: "Our World in Data / Gapminder / UN WPP",
+    path: "/data/global_population_owid.csv",
   },
 ];
 

@@ -27,6 +27,7 @@ import {
   CONTRIBUTION_ROLES,
 } from "./data/globalHealthData";
 import LandingPage from "./components/LandingPage";
+import Logo from "./components/Logo";
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
@@ -82,19 +83,15 @@ export default function App() {
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-lg bg-teal-600 text-white flex items-center justify-center shadow-sm">
-              <HeartPulse className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-bold text-lg tracking-tight text-teal-700 dark:text-teal-400">
-                MedWiki
-              </span>
-              <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 font-medium">
-                Open-Source
-              </span>
-            </div>
-          </div>
+          <button
+            onClick={() => setActiveTab("home")}
+            className="flex items-center gap-2.5 shrink-0"
+          >
+            <Logo size={38} />
+            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900 font-semibold">
+              Open-Source
+            </span>
+          </button>
 
           {/* Navigation Tabs */}
           <nav className="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">

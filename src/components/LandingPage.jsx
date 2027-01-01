@@ -10,8 +10,14 @@ import {
   Sparkles,
   Globe,
   FolderKanban,
+  Database,
+  Download,
 } from "lucide-react";
 import { ARTICLES, SPECIALTIES } from "../data/articles";
+import {
+  DOWNLOADED_DATASETS,
+  FREE_MEDICAL_APIS,
+} from "../data/globalHealthData";
 
 const BIRTHS_PER_SEC = 4.28;
 const DEATHS_PER_SEC = 1.93;
@@ -62,9 +68,16 @@ export default function LandingPage({
             Open-Source · AI & Search Optimized · CC BY-SA 4.0
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none">
-            MED<span className="text-red-600">WIKI</span>
-          </h1>
+          <div className="flex items-center justify-center gap-4">
+            <img
+              src="/logo.png"
+              alt="MedWiki — Open Medical Encyclopedia"
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl shadow-2xl ring-2 ring-red-600/50"
+            />
+            <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none">
+              MED<span className="text-red-600">WIKI</span>
+            </h1>
+          </div>
           <p className="max-w-2xl mx-auto text-sm sm:text-base text-neutral-300">
             The Free, Open-Source Medical Wikipedia. Dual-audience articles (
             <strong className="text-white">Plain Language</strong> &{" "}
@@ -191,6 +204,40 @@ export default function LandingPage({
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* Open Data & APIs */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
+            <Database className="w-5 h-5 text-red-600" />
+            Free Open Data & APIs
+          </h2>
+          <button
+            onClick={() => onNavigate("data")}
+            className="text-sm font-bold text-red-600 hover:underline"
+          >
+            All datasets →
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {DOWNLOADED_DATASETS.map((ds) => (
+            <a
+              key={ds.name}
+              href={ds.path}
+              download
+              className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-red-600 transition flex items-center justify-between gap-4"
+            >
+              <div>
+                <h3 className="font-bold text-sm">{ds.name}</h3>
+                <p className="text-xs text-neutral-500 mt-1">
+                  {ds.source} · {ds.format}
+                </p>
+              </div>
+              <Download className="w-5 h-5 text-red-600 shrink-0" />
+            </a>
+          ))}
         </div>
       </section>
 
