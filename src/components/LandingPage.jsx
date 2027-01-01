@@ -70,7 +70,7 @@ export default function LandingPage({
 
           <div className="flex items-center justify-center gap-4">
             <img
-              src="/logo.png"
+              src={`${import.meta.env.BASE_URL}logo-512.png`}
               alt="MedWiki — Open Medical Encyclopedia"
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl shadow-2xl ring-2 ring-red-600/50"
             />
@@ -137,6 +137,27 @@ export default function LandingPage({
 
       {/* Live Global Birth & Death Rate Counters */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 -mt-12 relative z-20">
+        <div className="bg-black text-white rounded-2xl border-b-4 border-red-600 px-5 py-4 mb-5 flex items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-center gap-3">
+            <img
+              src={`${import.meta.env.BASE_URL}logo-512.png`}
+              alt="MedWiki logo"
+              className="w-11 h-11 rounded-xl ring-2 ring-red-600/60 bg-white object-contain"
+            />
+            <div className="leading-tight">
+              <div className="font-black text-base sm:text-lg tracking-tight">
+                MED<span className="text-red-500">WIKI</span>
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 font-semibold">
+                Live Global Birth &amp; Death Rate Counter
+              </div>
+            </div>
+          </div>
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-neutral-300">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+            Real-time UTC
+          </span>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Live Birth Rate */}
           <div className="bg-white dark:bg-neutral-950 rounded-2xl border-2 border-black dark:border-neutral-800 p-6 shadow-lg flex items-center justify-between">

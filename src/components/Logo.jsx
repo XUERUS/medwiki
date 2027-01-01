@@ -5,7 +5,7 @@ export default function Logo({ size = 36, showText = true, light = false }) {
   return (
     <div className="flex items-center gap-2.5">
       <img
-        src="/logo.png"
+        src={`${import.meta.env.BASE_URL}logo-128.png`}
         alt="MedWiki logo"
         width={size}
         height={size}
