@@ -112,7 +112,7 @@ export default function App() {
             className="flex items-center gap-2.5 shrink-0"
           >
             <Logo size={38} />
-            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900 font-semibold">
+            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950 text-black dark:text-white dark:text-neutral-300 border border-red-200 dark:border-red-900 font-semibold">
               Open-Source
             </span>
           </button>
@@ -123,7 +123,7 @@ export default function App() {
               onClick={() => setActiveTab("home")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "home"
-                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-black dark:text-white shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -134,7 +134,7 @@ export default function App() {
               onClick={() => setActiveTab("encyclopedia")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "encyclopedia"
-                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-black dark:text-white shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -145,7 +145,7 @@ export default function App() {
               onClick={() => setActiveTab("data")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "data"
-                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-black dark:text-white shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -156,7 +156,7 @@ export default function App() {
               onClick={() => setActiveTab("contribute")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "contribute"
-                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-black dark:text-white shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -175,7 +175,7 @@ export default function App() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search ICD-11, MeSH..."
-                  className="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600"
+                  className="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
                 />
               </div>
             )}
@@ -184,7 +184,7 @@ export default function App() {
                 setEditSubmitted(false);
                 setShowEditModal(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-bold rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white transition"
             >
               <GitPullRequest className="w-4 h-4" />
               <span className="hidden sm:inline">Suggest Edit</span>
@@ -215,7 +215,7 @@ export default function App() {
               onClick={() => setActiveTab(t.id)}
               className={`flex-1 py-1.5 text-xs font-medium rounded-md ${
                 activeTab === t.id
-                  ? "bg-red-600 text-white"
+                  ? "bg-black dark:bg-white dark:text-black text-white"
                   : "text-slate-600 dark:text-slate-400"
               }`}
             >
@@ -226,9 +226,9 @@ export default function App() {
       </header>
 
       {/* Medical Disclaimer Banner */}
-      <div className="bg-black text-white border-b border-red-600">
+      <div className="bg-black text-white border-b border-black dark:border-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 text-xs">
-          <ShieldAlert className="w-4 h-4 shrink-0 text-red-500" />
+          <ShieldAlert className="w-4 h-4 shrink-0 text-black dark:text-white" />
           <span>
             <strong>Medical Disclaimer:</strong> MedWiki is an open-source
             educational encyclopedia (CC BY-SA 4.0) using free public health data.
@@ -271,7 +271,7 @@ export default function App() {
                     onClick={() => setSelectedSpecialty(spec)}
                     className={`text-left px-3 py-1.5 rounded-lg text-sm font-medium transition ${
                       selectedSpecialty === spec
-                        ? "bg-black text-white dark:bg-red-600 text-red-600 border border-red-600"
+                        ? "bg-black text-white dark:bg-black dark:bg-white dark:text-black text-black dark:text-white border border-black dark:border-white"
                         : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
@@ -315,7 +315,7 @@ export default function App() {
             <article className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
               <div className="border-b border-slate-200 dark:border-slate-800 pb-5 mb-6">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black text-white dark:bg-red-600">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black text-white dark:bg-black dark:bg-white dark:text-black">
                     {currentArticle.specialty}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -336,7 +336,7 @@ export default function App() {
                     onClick={() => setAudienceMode("plain")}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm font-medium transition ${
                       audienceMode === "plain"
-                        ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
+                        ? "bg-white dark:bg-slate-900 text-black dark:text-white shadow-xs"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                     }`}
                   >
@@ -347,7 +347,7 @@ export default function App() {
                     onClick={() => setAudienceMode("clinical")}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm font-medium transition ${
                       audienceMode === "clinical"
-                        ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
+                        ? "bg-white dark:bg-slate-900 text-black dark:text-white shadow-xs"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                     }`}
                   >
@@ -389,7 +389,7 @@ export default function App() {
 
                 <aside className="xl:col-span-4 space-y-4">
                   <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 overflow-hidden">
-                    <div className="bg-black border-b-2 border-red-600 text-white px-4 py-2.5 font-semibold text-sm">
+                    <div className="bg-black border-b-2 border-black dark:border-white text-white px-4 py-2.5 font-semibold text-sm">
                       Clinical Infobox
                     </div>
                     <dl className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
@@ -427,7 +427,7 @@ export default function App() {
                             <button
                               key={rel.id}
                               onClick={() => setSelectedArticleId(rel.id)}
-                              className="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-red-600 transition"
+                              className="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-black dark:text-white transition"
                             >
                               <span>{rel.title}</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -467,7 +467,7 @@ export default function App() {
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {stat.label}
                 </div>
-                <div className="text-3xl font-bold text-red-600 mt-2">
+                <div className="text-3xl font-bold text-black dark:text-white mt-2">
                   {stat.value}
                 </div>
                 <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">
@@ -475,7 +475,7 @@ export default function App() {
                 </div>
                 <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
                   <span>{stat.source}</span>
-                  <span className="font-medium text-red-600">
+                  <span className="font-medium text-black dark:text-white">
                     {stat.trend}
                   </span>
                 </div>
@@ -502,7 +502,7 @@ export default function App() {
                       {d.articleId ? (
                         <button
                           onClick={() => openArticleFromData(d.articleId)}
-                          className="font-medium text-red-600 hover:underline text-left"
+                          className="font-medium text-black dark:text-white hover:underline text-left"
                         >
                           {d.name} →
                         </button>
@@ -519,7 +519,7 @@ export default function App() {
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2">
                     <div
-                      className="bg-red-600 h-2 rounded-full"
+                      className="bg-black dark:bg-white dark:text-black h-2 rounded-full"
                       style={{ width: `${(d.deathsM / 9.5) * 100}%` }}
                     />
                   </div>
@@ -531,7 +531,7 @@ export default function App() {
           {/* Downloaded Local Datasets */}
           <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <Database className="w-5 h-5 text-red-600" />
+              <Database className="w-5 h-5 text-black dark:text-white" />
               Downloaded Open-Access Datasets (Bundled in Repo)
             </h2>
             <div className="space-y-3">
@@ -549,7 +549,7 @@ export default function App() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={loadCsvInPage}
-                      className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition"
+                      className="px-4 py-2 rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white text-xs font-bold transition"
                     >
                       {showCsvViewer ? "Hide Table" : "View Data in Page"}
                     </button>
@@ -598,7 +598,7 @@ export default function App() {
                             <td className="px-3 py-1.5 font-medium">{r.entity}</td>
                             <td className="px-3 py-1.5 font-mono">{r.code}</td>
                             <td className="px-3 py-1.5 font-mono">{r.year}</td>
-                            <td className="px-3 py-1.5 font-mono text-red-600 font-bold">{r.rate}</td>
+                            <td className="px-3 py-1.5 font-mono text-black dark:text-white font-bold">{r.rate}</td>
                           </tr>
                         ))}
                     </tbody>
@@ -611,7 +611,7 @@ export default function App() {
           {/* Free Public Medical APIs */}
           <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <Database className="w-5 h-5 text-red-600" />
+              <Database className="w-5 h-5 text-black dark:text-white" />
               Free Public Medical APIs (Live Endpoints)
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -621,10 +621,10 @@ export default function App() {
                   href={api.endpoint}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-red-600 transition block"
+                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-black dark:border-white transition block"
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="font-semibold text-sm text-red-600">
+                    <h3 className="font-semibold text-sm text-black dark:text-white">
                       {api.name}
                     </h3>
                     <ExternalLink className="w-4 h-4 text-slate-400" />
@@ -661,7 +661,7 @@ export default function App() {
                   key={item.role}
                   className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
                 >
-                  <h3 className="font-semibold text-red-600">
+                  <h3 className="font-semibold text-black dark:text-white">
                     {item.role}
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -681,7 +681,7 @@ export default function App() {
                   setEditSubmitted(false);
                   setShowEditModal(true);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white text-sm font-medium transition"
               >
                 <GitPullRequest className="w-4 h-4" />
                 Submit Article or Data Update
@@ -697,7 +697,7 @@ export default function App() {
           <div className="bg-white dark:bg-slate-900 rounded-xl max-w-lg w-full border border-slate-200 dark:border-slate-800 p-6 shadow-xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-lg flex items-center gap-2">
-                <FileEdit className="w-5 h-5 text-red-600" />
+                <FileEdit className="w-5 h-5 text-black dark:text-white" />
                 Suggest Open-Source Edit
               </h3>
               <button
@@ -743,7 +743,7 @@ export default function App() {
                     required
                     rows={4}
                     placeholder="Describe your update or new dataset and include a public source..."
-                    className="w-full px-3 py-2 text-sm rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-red-600 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-black dark:focus:ring-white focus:outline-none"
                   />
                 </div>
                 <div className="flex justify-end gap-2">
@@ -756,7 +756,7 @@ export default function App() {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 hover:bg-red-700 text-white"
+                    className="px-4 py-2 text-sm font-medium rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white"
                   >
                     Submit for Peer Review
                   </button>

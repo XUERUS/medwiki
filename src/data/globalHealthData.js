@@ -106,6 +106,18 @@ export const FREE_MEDICAL_APIS = [
     license: "Public Domain (NCBI / MIT)",
     description: "Live biomedical literature citations and open-source GitHub epidemiology datasets.",
   },
+  {
+    name: "MalaCards Human Disease Database",
+    endpoint: "https://www.malacards.org/",
+    license: "Free Academic & Public Reference Link",
+    description: "Integrated human disease compendium with gene, drug, and symptom associations.",
+  },
+  {
+    name: "ENACA (Health & Community Reference)",
+    endpoint: "https://enaca.org/",
+    license: "Public Reference Link",
+    description: "External health & community reference directory linked with attribution.",
+  },
 ];
 
 export const CONTRIBUTION_ROLES = [

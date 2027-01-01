@@ -61,10 +61,10 @@ export default function LandingPage({
   return (
     <div className="space-y-12 pb-14 bg-white dark:bg-black text-black dark:text-white">
       {/* Hero Section: Black, White & Red */}
-      <section className="bg-black text-white py-16 sm:py-22 px-4 sm:px-6 border-b-4 border-red-600">
+      <section className="bg-black text-white py-16 sm:py-22 px-4 sm:px-6 border-b-4 border-black dark:border-white">
         <div className="max-w-5xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/15 border border-red-600 text-red-400 text-xs font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-red-500" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black dark:bg-white dark:text-black/15 border border-black dark:border-white text-neutral-300 text-xs font-semibold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-black dark:text-white" />
             Open-Source · AI & Search Optimized · CC BY-SA 4.0
           </div>
 
@@ -75,7 +75,7 @@ export default function LandingPage({
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl shadow-2xl ring-2 ring-red-600/50"
             />
             <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none">
-              MED<span className="text-red-600">WIKI</span>
+              MED<span className="text-black dark:text-white">WIKI</span>
             </h1>
           </div>
           <p className="max-w-2xl mx-auto text-sm sm:text-base text-neutral-300">
@@ -97,12 +97,12 @@ export default function LandingPage({
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
                 placeholder="Search any disease, drug, ICD-11, or MeSH code..."
-                className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white text-black text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-red-600"
+                className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white text-black text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
               />
             </div>
             <button
               type="submit"
-              className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base transition inline-flex items-center justify-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white font-bold text-sm sm:text-base transition inline-flex items-center justify-center gap-2"
             >
               Search Wiki
               <ArrowRight className="w-4 h-4" />
@@ -112,23 +112,23 @@ export default function LandingPage({
           <div className="flex flex-wrap justify-center gap-3 pt-2 text-xs">
             <button
               onClick={() => onNavigate("encyclopedia")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-red-600 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-black dark:border-white transition"
             >
-              <BookOpen className="w-4 h-4 text-red-500" />
+              <BookOpen className="w-4 h-4 text-black dark:text-white" />
               Browse Encyclopedia
             </button>
             <button
               onClick={() => onNavigate("data")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-red-600 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-black dark:border-white transition"
             >
-              <BarChart3 className="w-4 h-4 text-red-500" />
+              <BarChart3 className="w-4 h-4 text-black dark:text-white" />
               Global Data & APIs
             </button>
             <button
               onClick={() => onNavigate("contribute")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-red-600 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-black dark:border-white transition"
             >
-              <Users className="w-4 h-4 text-red-500" />
+              <Users className="w-4 h-4 text-black dark:text-white" />
               Everyone Can Help
             </button>
           </div>
@@ -142,38 +142,38 @@ export default function LandingPage({
           <div className="bg-white dark:bg-neutral-950 rounded-2xl border-2 border-black dark:border-neutral-800 p-6 shadow-lg flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-black dark:bg-white dark:text-black animate-pulse" />
                 Live Global Births Today (UTC)
               </div>
               <div className="text-3xl sm:text-4xl font-black font-mono mt-2">
                 {birthsToday.toLocaleString()}
               </div>
               <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-1.5">
-                Rate: <strong className="text-red-600">16.97</strong> births /
+                Rate: <strong className="text-black dark:text-white">16.97</strong> births /
                 1,000 people (~4.28/sec · UN WPP)
               </div>
             </div>
             <div className="w-14 h-14 rounded-2xl bg-black text-white flex items-center justify-center shrink-0">
-              <Baby className="w-7 h-7 text-red-500" />
+              <Baby className="w-7 h-7 text-black dark:text-white" />
             </div>
           </div>
 
           {/* Live Death Rate */}
-          <div className="bg-black text-white rounded-2xl border-2 border-red-600 p-6 shadow-lg flex items-center justify-between">
+          <div className="bg-black text-white rounded-2xl border-2 border-black dark:border-white p-6 shadow-lg flex items-center justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-300">
+                <span className="w-2.5 h-2.5 rounded-full bg-black dark:bg-white dark:text-black animate-pulse" />
                 Live Global Deaths Today (UTC)
               </div>
               <div className="text-3xl sm:text-4xl font-black font-mono mt-2">
                 {deathsToday.toLocaleString()}
               </div>
               <div className="text-xs text-neutral-300 mt-1.5">
-                Rate: <strong className="text-red-500">7.7</strong> deaths /
+                Rate: <strong className="text-black dark:text-white">7.7</strong> deaths /
                 1,000 people (~1.93/sec · WHO)
               </div>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-2xl bg-black dark:bg-white dark:text-black text-white flex items-center justify-center shrink-0">
               <Activity className="w-7 h-7" />
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function LandingPage({
       {/* Section Categories */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
         <h2 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-          <FolderKanban className="w-5 h-5 text-red-600" />
+          <FolderKanban className="w-5 h-5 text-black dark:text-white" />
           Medical Section Categories
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -193,12 +193,12 @@ export default function LandingPage({
               <button
                 key={cat}
                 onClick={() => onSelectCategory(cat)}
-                className="p-4 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 hover:border-red-600 dark:hover:border-red-600 bg-white dark:bg-neutral-950 text-left transition group"
+                className="p-4 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 hover:border-black dark:border-white dark:hover:border-black dark:border-white bg-white dark:bg-neutral-950 text-left transition group"
               >
-                <div className="text-xs font-mono text-red-600 font-bold">
+                <div className="text-xs font-mono text-black dark:text-white font-bold">
                   {count} {count === 1 ? "Article" : "Articles"}
                 </div>
-                <div className="font-bold text-sm mt-1 group-hover:text-red-600 transition">
+                <div className="font-bold text-sm mt-1 group-hover:text-black dark:text-white transition">
                   {cat}
                 </div>
               </button>
@@ -211,12 +211,12 @@ export default function LandingPage({
       <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-            <Database className="w-5 h-5 text-red-600" />
+            <Database className="w-5 h-5 text-black dark:text-white" />
             Free Open Data & APIs
           </h2>
           <button
             onClick={() => onNavigate("data")}
-            className="text-sm font-bold text-red-600 hover:underline"
+            className="text-sm font-bold text-black dark:text-white hover:underline"
           >
             All datasets →
           </button>
@@ -227,7 +227,7 @@ export default function LandingPage({
               key={ds.name}
               href={ds.path}
               download
-              className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-red-600 transition flex items-center justify-between gap-4"
+              className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-black dark:border-white transition flex items-center justify-between gap-4"
             >
               <div>
                 <h3 className="font-bold text-sm">{ds.name}</h3>
@@ -235,7 +235,7 @@ export default function LandingPage({
                   {ds.source} · {ds.format}
                 </p>
               </div>
-              <Download className="w-5 h-5 text-red-600 shrink-0" />
+              <Download className="w-5 h-5 text-black dark:text-white shrink-0" />
             </a>
           ))}
         </div>
@@ -245,12 +245,12 @@ export default function LandingPage({
       <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
-            <Globe className="w-5 h-5 text-red-600" />
+            <Globe className="w-5 h-5 text-black dark:text-white" />
             Featured Medical Articles
           </h2>
           <button
             onClick={() => onNavigate("encyclopedia")}
-            className="text-sm font-bold text-red-600 hover:underline"
+            className="text-sm font-bold text-black dark:text-white hover:underline"
           >
             View all →
           </button>
@@ -261,10 +261,10 @@ export default function LandingPage({
             <button
               key={art.id}
               onClick={() => onSelectArticle(art.id)}
-              className="text-left bg-white dark:bg-neutral-950 rounded-xl border border-neutral-200 dark:border-neutral-800 p-5 hover:border-red-600 transition"
+              className="text-left bg-white dark:bg-neutral-950 rounded-xl border border-neutral-200 dark:border-neutral-800 p-5 hover:border-black dark:border-white transition"
             >
               <div className="flex items-center justify-between text-xs mb-2">
-                <span className="px-2 py-0.5 rounded bg-black text-white dark:bg-red-600 font-semibold">
+                <span className="px-2 py-0.5 rounded bg-black text-white dark:bg-black dark:bg-white dark:text-black font-semibold">
                   {art.specialty}
                 </span>
                 <span className="font-mono text-neutral-500">{art.icd11}</span>

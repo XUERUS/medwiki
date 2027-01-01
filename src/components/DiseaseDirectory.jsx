@@ -130,7 +130,7 @@ export default function DiseaseDirectory() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <button
           onClick={() => setLiveDetail(null)}
-          className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-bold text-black dark:text-white hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Disease Library
@@ -140,10 +140,10 @@ export default function DiseaseDirectory() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border-b border-neutral-200 dark:border-neutral-800 pb-6">
             <div className="lg:col-span-7 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded bg-black text-white dark:bg-red-600 text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-black text-white dark:bg-black dark:bg-white dark:text-black text-xs font-bold">
                   ICD-10-CM: {liveDetail.code}
                 </span>
-                <span className="text-xs font-semibold text-red-600 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-black dark:text-white uppercase tracking-wider">
                   Live Open-Source Library
                 </span>
               </div>
@@ -157,7 +157,7 @@ export default function DiseaseDirectory() {
                 </h2>
                 {loadingDetail ? (
                   <div className="flex items-center gap-2 text-sm text-neutral-500">
-                    <Loader2 className="w-4 h-4 animate-spin text-red-600" />
+                    <Loader2 className="w-4 h-4 animate-spin text-black dark:text-white" />
                     Fetching from Wikipedia & OpenFDA...
                   </div>
                 ) : (
@@ -172,7 +172,7 @@ export default function DiseaseDirectory() {
                   href={liveDetail.wikiUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:underline"
                 >
                   <Globe className="w-3.5 h-3.5" />
                   Read Full Wikipedia Medical Article →
@@ -181,7 +181,7 @@ export default function DiseaseDirectory() {
             </div>
 
             {/* Microscope / Clinical Image */}
-            <div className="lg:col-span-5 bg-black text-white rounded-xl p-4 border-2 border-red-600 flex flex-col items-center justify-center text-center">
+            <div className="lg:col-span-5 bg-black text-white rounded-xl p-4 border-2 border-black dark:border-white flex flex-col items-center justify-center text-center">
               {liveDetail.image ? (
                 <img
                   src={liveDetail.image}
@@ -190,13 +190,13 @@ export default function DiseaseDirectory() {
                 />
               ) : (
                 <div className="py-10 flex flex-col items-center">
-                  <Microscope className="w-12 h-12 text-red-500 mb-2" />
+                  <Microscope className="w-12 h-12 text-black dark:text-white mb-2" />
                   <span className="text-xs text-neutral-400">
                     No Wikimedia microscope image available for this code
                   </span>
                 </div>
               )}
-              <div className="text-[11px] font-bold uppercase tracking-wider text-red-400 mt-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 mt-2">
                 Microscope / Clinical Visual (Wikimedia)
               </div>
             </div>
@@ -205,7 +205,7 @@ export default function DiseaseDirectory() {
           {/* What Medicine to Keep / Use */}
           <div className="space-y-3">
             <h2 className="text-lg font-bold flex items-center gap-2">
-              <Pill className="w-5 h-5 text-red-600" />
+              <Pill className="w-5 h-5 text-black dark:text-white" />
               What Medicine to Keep / Use (OpenFDA Live Data)
             </h2>
             {liveDetail.medicines.length === 0 ? (
@@ -220,7 +220,7 @@ export default function DiseaseDirectory() {
                     key={idx}
                     className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900"
                   >
-                    <div className="font-bold text-sm text-red-600 uppercase">
+                    <div className="font-bold text-sm text-black dark:text-white uppercase">
                       {m.name}
                     </div>
                     <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
@@ -244,7 +244,7 @@ export default function DiseaseDirectory() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <button
           onClick={() => setSelectedId(null)}
-          className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-bold text-black dark:text-white hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Disease Library
@@ -254,11 +254,11 @@ export default function DiseaseDirectory() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-neutral-200 dark:border-neutral-800 pb-6">
             <div className="lg:col-span-8 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded bg-black text-white dark:bg-red-600 text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-black text-white dark:bg-black dark:bg-white dark:text-black text-xs font-bold">
                   {selected.specialty}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded border border-neutral-300 dark:border-neutral-700">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-red-600" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-black dark:text-white" />
                   {selected.evidenceLevel}
                 </span>
                 <span className="text-xs font-mono text-neutral-500">
@@ -271,9 +271,9 @@ export default function DiseaseDirectory() {
               </p>
             </div>
 
-            <div className="lg:col-span-4 bg-black text-white rounded-xl p-5 border-2 border-red-600 flex flex-col items-center justify-center text-center">
-              <Microscope className="w-12 h-12 text-red-500 mb-2" />
-              <div className="text-xs font-bold uppercase tracking-wider text-red-400">
+            <div className="lg:col-span-4 bg-black text-white rounded-xl p-5 border-2 border-black dark:border-white flex flex-col items-center justify-center text-center">
+              <Microscope className="w-12 h-12 text-black dark:text-white mb-2" />
+              <div className="text-xs font-bold uppercase tracking-wider text-neutral-300">
                 {selected.specialty} Visual
               </div>
               <div className="text-[11px] text-neutral-400 mt-0.5">
@@ -287,7 +287,7 @@ export default function DiseaseDirectory() {
               onClick={() => setMode("plain")}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm font-semibold transition ${
                 mode === "plain"
-                  ? "bg-black text-white dark:bg-red-600"
+                  ? "bg-black text-white dark:bg-black dark:bg-white dark:text-black"
                   : "text-neutral-600 dark:text-neutral-400"
               }`}
             >
@@ -298,7 +298,7 @@ export default function DiseaseDirectory() {
               onClick={() => setMode("clinical")}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm font-semibold transition ${
                 mode === "clinical"
-                  ? "bg-black text-white dark:bg-red-600"
+                  ? "bg-black text-white dark:bg-black dark:bg-white dark:text-black"
                   : "text-neutral-600 dark:text-neutral-400"
               }`}
             >
@@ -321,7 +321,7 @@ export default function DiseaseDirectory() {
               ))}
               <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2 flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 text-red-600" />
+                  <BookOpen className="w-4 h-4 text-black dark:text-white" />
                   References (Wikipedia / WHO / PubMed)
                 </h3>
                 <ol className="list-decimal list-inside text-xs space-y-1 text-neutral-600 dark:text-neutral-400">
@@ -334,7 +334,7 @@ export default function DiseaseDirectory() {
 
             <div className="lg:col-span-4">
               <div className="rounded-xl border-2 border-black dark:border-neutral-800 overflow-hidden">
-                <div className="bg-black text-white px-4 py-2.5 font-bold text-sm border-b-2 border-red-600">
+                <div className="bg-black text-white px-4 py-2.5 font-bold text-sm border-b-2 border-black dark:border-white">
                   Clinical Infobox
                 </div>
                 <dl className="divide-y divide-neutral-200 dark:divide-neutral-800 text-xs sm:text-sm">
@@ -377,13 +377,13 @@ export default function DiseaseDirectory() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search any disease (e.g. Malaria, Asthma)..."
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-red-600"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
             />
           </div>
           <button
             type="submit"
             disabled={searchingLive}
-            className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition shrink-0"
+            className="px-4 py-2 rounded-lg bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white text-sm font-bold transition shrink-0"
           >
             {searchingLive ? "Searching..." : "Search All"}
           </button>
@@ -393,7 +393,7 @@ export default function DiseaseDirectory() {
       {/* Live NIH ICD-10-CM Results */}
       {liveResults.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-red-600">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white">
             Live Open-Source Library Results ({liveResults.length})
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -401,9 +401,9 @@ export default function DiseaseDirectory() {
               <button
                 key={item.code}
                 onClick={() => openLiveDisease(item)}
-                className="text-left bg-white dark:bg-neutral-950 rounded-xl border-2 border-black dark:border-neutral-800 hover:border-red-600 p-4 transition"
+                className="text-left bg-white dark:bg-neutral-950 rounded-xl border-2 border-black dark:border-neutral-800 hover:border-black dark:border-white p-4 transition"
               >
-                <div className="text-xs font-mono font-bold text-red-600">
+                <div className="text-xs font-mono font-bold text-black dark:text-white">
                   ICD-10: {item.code}
                 </div>
                 <div className="font-bold text-sm mt-1">{item.name}</div>
@@ -426,10 +426,10 @@ export default function DiseaseDirectory() {
             <button
               key={art.id}
               onClick={() => setSelectedId(art.id)}
-              className="text-left bg-white dark:bg-neutral-950 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 hover:border-red-600 p-5 transition"
+              className="text-left bg-white dark:bg-neutral-950 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 hover:border-black dark:border-white p-5 transition"
             >
               <div className="flex items-center justify-between text-xs mb-2">
-                <span className="px-2 py-0.5 rounded bg-black text-white dark:bg-red-600 font-bold">
+                <span className="px-2 py-0.5 rounded bg-black text-white dark:bg-black dark:bg-white dark:text-black font-bold">
                   {art.specialty}
                 </span>
                 <span className="font-mono text-neutral-500">{art.icd11}</span>
@@ -438,7 +438,7 @@ export default function DiseaseDirectory() {
               <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1.5 line-clamp-2">
                 {art.summary}
               </p>
-              <div className="mt-3 text-xs font-bold text-red-600">
+              <div className="mt-3 text-xs font-bold text-black dark:text-white">
                 View Full Data & Visual →
               </div>
             </button>
