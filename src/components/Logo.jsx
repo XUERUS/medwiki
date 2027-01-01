@@ -1,15 +1,20 @@
 import React from "react";
-import { HeartPulse } from "lucide-react";
+import logoImg from "../assets/logo.png";
+
+// Official MedWiki logo. Imported from src/assets so Vite resolves the correct
+// path on every host (local dev, Arena preview, and GitHub Pages "/medwiki/").
+export const LOGO_SRC = logoImg;
 
 export default function Logo({ size = 36, showText = true, light = false }) {
   return (
     <div className="flex items-center gap-2.5">
       <img
-        src={`${import.meta.env.BASE_URL}logo-128.png`}
+        src={logoImg}
         alt="MedWiki logo"
         width={size}
         height={size}
-        className="rounded-lg shadow-sm"
+        className="rounded-lg shadow-sm shrink-0"
+        style={{ width: size, height: size }}
       />
       {showText && (
         <div className="leading-none">

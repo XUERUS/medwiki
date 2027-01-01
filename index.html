@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="%BASE_URL%logo-128.png" />
-    <link rel="apple-touch-icon" href="%BASE_URL%logo-128.png" />
+    <!-- Official MedWiki logo as browser tab icon (all sizes & devices) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="application-name" content="MedWiki" />
+    <meta name="apple-mobile-web-app-title" content="MedWiki" />
     <title>MedWiki — Open-Source Medical Wikipedia & Live Global Health Data</title>
     <meta
       name="description"
@@ -26,10 +34,11 @@
     />
     <meta property="og:url" content="https://xuerus.github.io/medwiki/" />
     <meta property="og:site_name" content="MedWiki" />
-    <meta property="og:image" content="https://xuerus.github.io/medwiki/logo-512.png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="MedWiki logo" />
+    <meta property="og:image" content="https://xuerus.github.io/medwiki/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MedWiki — Open-Source Medical Wikipedia logo banner" />
+    <meta property="og:logo" content="https://xuerus.github.io/medwiki/icon-512.png" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -38,7 +47,8 @@
       name="twitter:description"
       content="Explore diseases, drugs, ICD-11 codes, and live global birth & death rates."
     />
-    <meta name="twitter:image" content="https://xuerus.github.io/medwiki/logo-512.png" />
+    <meta name="twitter:image" content="https://xuerus.github.io/medwiki/og-image.jpg" />
+    <meta name="twitter:image:alt" content="MedWiki — Open-Source Medical Wikipedia" />
 
     <!-- JSON-LD Structured Data for Google & AI Search -->
     <script type="application/ld+json">
@@ -48,7 +58,19 @@
         "name": "MedWiki — Open-Source Medical Wikipedia",
         "description": "Free, open-source medical encyclopedia with dual-audience articles, live global birth and death rates, and WHO epidemiology data.",
         "url": "https://xuerus.github.io/medwiki/",
+        "image": "https://xuerus.github.io/medwiki/og-image.jpg",
         "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "MedWiki",
+          "url": "https://xuerus.github.io/medwiki/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://xuerus.github.io/medwiki/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        },
         "about": {
           "@type": "MedicalCondition",
           "name": "Global Public Health & Medical Encyclopedia"

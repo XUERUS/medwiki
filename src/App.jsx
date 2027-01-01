@@ -557,7 +557,7 @@ export default function App() {
                       {showCsvViewer ? "Hide Table" : "View Data in Page"}
                     </button>
                     <a
-                      href={`${import.meta.env.BASE_URL}data/global_birth_rate_owid.csv`}
+                      href={`${import.meta.env.BASE_URL}${ds.path.replace(/^\//, "")}`}
                       download
                       className="px-4 py-2 rounded-lg bg-black hover:bg-neutral-800 text-white text-xs font-bold transition"
                     >

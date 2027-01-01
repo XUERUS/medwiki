@@ -13,6 +13,7 @@ import {
   Database,
   Download,
 } from "lucide-react";
+import logoImg from "../assets/logo.png";
 import { ARTICLES, SPECIALTIES } from "../data/articles";
 import {
   DOWNLOADED_DATASETS,
@@ -70,9 +71,11 @@ export default function LandingPage({
 
           <div className="flex items-center justify-center gap-4">
             <img
-              src={`${import.meta.env.BASE_URL}logo-512.png`}
+              src={logoImg}
               alt="MedWiki — Open Medical Encyclopedia"
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl shadow-2xl ring-2 ring-red-600/50"
+              width={96}
+              height={96}
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl shadow-2xl ring-2 ring-red-600/50 bg-white object-cover"
             />
             <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none">
               MED<span className="text-black dark:text-white">WIKI</span>
@@ -137,26 +140,25 @@ export default function LandingPage({
 
       {/* Live Global Birth & Death Rate Counters */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 -mt-12 relative z-20">
-        <div className="bg-black text-white rounded-2xl border-b-4 border-red-600 px-5 py-4 mb-5 flex items-center justify-between gap-4 shadow-lg">
-          <div className="flex items-center gap-3">
+        {/* Logo strip */}
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="inline-flex items-center gap-3 bg-white dark:bg-neutral-950 border-2 border-black dark:border-neutral-800 rounded-full pl-1.5 pr-5 py-1.5 shadow-lg">
             <img
-              src={`${import.meta.env.BASE_URL}logo-512.png`}
+              src={logoImg}
               alt="MedWiki logo"
-              className="w-11 h-11 rounded-xl ring-2 ring-red-600/60 bg-white object-contain"
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-full ring-2 ring-red-600 object-cover bg-white"
             />
-            <div className="leading-tight">
-              <div className="font-black text-base sm:text-lg tracking-tight">
-                MED<span className="text-red-500">WIKI</span>
+            <div className="leading-tight text-left">
+              <div className="text-sm font-black tracking-tight">
+                MED<span className="text-red-600">WIKI</span> LIVE
               </div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-                Live Global Birth &amp; Death Rate Counter
+              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
+                Global Birth &amp; Death Rate Counter
               </div>
             </div>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-neutral-300">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            Real-time UTC
-          </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Live Birth Rate */}
@@ -174,8 +176,17 @@ export default function LandingPage({
                 1,000 people (~4.28/sec · UN WPP)
               </div>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-black text-white flex items-center justify-center shrink-0">
-              <Baby className="w-7 h-7 text-black dark:text-white" />
+            <div className="relative shrink-0">
+              <img
+                src={logoImg}
+                alt="MedWiki logo"
+                width={56}
+                height={56}
+                className="w-14 h-14 rounded-2xl object-cover bg-white border-2 border-black dark:border-neutral-700"
+              />
+              <span className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center border-2 border-white dark:border-neutral-950">
+                <Baby className="w-4 h-4" />
+              </span>
             </div>
           </div>
 
@@ -190,12 +201,21 @@ export default function LandingPage({
                 {deathsToday.toLocaleString()}
               </div>
               <div className="text-xs text-neutral-300 mt-1.5">
-                Rate: <strong className="text-black dark:text-white">7.7</strong> deaths /
+                Rate: <strong className="text-white">7.7</strong> deaths /
                 1,000 people (~1.93/sec · WHO)
               </div>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-black dark:bg-white dark:text-black text-white flex items-center justify-center shrink-0">
-              <Activity className="w-7 h-7" />
+            <div className="relative shrink-0">
+              <img
+                src={logoImg}
+                alt="MedWiki logo"
+                width={56}
+                height={56}
+                className="w-14 h-14 rounded-2xl object-cover bg-white border-2 border-white"
+              />
+              <span className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center border-2 border-black">
+                <Activity className="w-4 h-4" />
+              </span>
             </div>
           </div>
         </div>
@@ -246,7 +266,7 @@ export default function LandingPage({
           {DOWNLOADED_DATASETS.map((ds) => (
             <a
               key={ds.name}
-              href={ds.path}
+              href={`${import.meta.env.BASE_URL}${ds.path.replace(/^\//, "")}`}
               download
               className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-black dark:border-white transition flex items-center justify-between gap-4"
             >
