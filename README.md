@@ -1,5 +1,7 @@
 # MedWiki — Open-Source Medical Wikipedia
 
+🌐 **Live Website**: [https://xuerus.github.io/medwiki/](https://xuerus.github.io/medwiki/)
+
 An open-source, dual-audience medical encyclopedia built with **React**, **Vite**, and **Tailwind CSS**, structured around **WHO ICD-11**, **NLM MeSH**, and **WikiProject Medicine** editorial standards.
 
 ## Features
