@@ -13,7 +13,8 @@
       name="keywords"
       content="medical wikipedia, open source medical encyclopedia, global birth rate, global death rate, WHO top causes of death, ICD-11, MeSH, health data, MedWiki"
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://xuerus.github.io/medwiki/" />
 
     <!-- Open Graph / Social / AI Search -->
     <meta property="og:type" content="website" />
@@ -39,7 +40,7 @@
         "@type": "MedicalWebPage",
         "name": "MedWiki — Open-Source Medical Wikipedia",
         "description": "Free, open-source medical encyclopedia with dual-audience articles, live global birth and death rates, and WHO epidemiology data.",
-        "url": "https://github.com/XUERUS/medwiki",
+        "url": "https://xuerus.github.io/medwiki/",
         "license": "https://creativecommons.org/licenses/by-sa/4.0/",
         "about": {
           "@type": "MedicalCondition",
@@ -47,9 +48,33 @@
         },
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://github.com/XUERUS/medwiki?q={search_term_string}",
+          "target": "https://xuerus.github.io/medwiki/?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is MedWiki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MedWiki is a 100% free, open-source Medical Wikipedia and Global Disease Library featuring Plain Language and Clinical views, live global birth and death rates, and WHO/NIH/OpenFDA data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does MedWiki get its medical data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MedWiki uses free, open-access public health data from the World Health Organization (WHO), Our World in Data (OWID), Wikipedia/WikiProject Medicine, NIH Clinical Tables (ICD-10-CM), OpenFDA, PubMed, and Diseases Database."
+            }
+          }
+        ]
       }
     </script>
   </head>
