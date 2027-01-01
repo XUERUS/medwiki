@@ -1,13 +1,30 @@
 import React, { useState } from "react";
 import { ARTICLES } from "../data/articles";
-import { Search, ArrowLeft, Stethoscope, User, BookOpen, CheckCircle2 } from "lucide-react";
+import {
+  Search,
+  ArrowLeft,
+  Stethoscope,
+  User,
+  BookOpen,
+  CheckCircle2,
+  Pill,
+  Microscope,
+  Loader2,
+  Globe,
+} from "lucide-react";
 
 export default function DiseaseDirectory() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(null);
   const [mode, setMode] = useState("plain");
 
-  const filtered = ARTICLES.filter((a) => {
+  // Live Open-Source Library Search (NIH ICD-10-CM + Wikipedia + OpenFDA)
+  const [liveResults, setLiveResults] = useState([]);
+  const [searchingLive, setSearchingLive] = useState(false);
+  const [liveDetail, setLiveDetail] = useState(null);
+  const [loadingDetail, setLoadingDetail] = useState(false);
+
+  const filteredLocal = ARTICLES.filter((a) => {
     const q = query.trim().toLowerCase();
     return (
       !q ||
@@ -18,8 +35,209 @@ export default function DiseaseDirectory() {
     );
   });
 
-  const selected = ARTICLES.find((a) => a.id === selectedId);
+  const searchOpenLibrary = async (e) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) return;
+    setSearchingLive(true);
+    setLiveResults([]);
+    try {
+      const res = await fetch(
+        `https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search?sf=code,name&terms=${encodeURIComponent(q)}&maxList=18`
+      );
+      const data = await res.json();
+      // data[3] is array of [code, name]
+      const items = (data[3] || []).map(([code, name]) => ({
+        code,
+        name,
+      }));
+      setLiveResults(items);
+    } catch {
+      setLiveResults([]);
+    } finally {
+      setSearchingLive(false);
+    }
+  };
 
+  const openLiveDisease = async (item) => {
+    setLoadingDetail(true);
+    setLiveDetail({
+      name: item.name,
+      code: item.code,
+      summary: "Loading medical data from Wikipedia & OpenFDA...",
+      image: null,
+      medicines: [],
+      wikiUrl: null,
+    });
+
+    // Clean name for Wikipedia & OpenFDA
+    const cleanTerm = item.name.split(",")[0].split("(")[0].trim();
+
+    let summary = "No Wikipedia summary found for this exact term.";
+    let image = null;
+    let wikiUrl = null;
+    let medicines = [];
+
+    try {
+      const wikiRes = await fetch(
+        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTerm)}`
+      );
+      if (wikiRes.ok) {
+        const w = await wikiRes.json();
+        summary = w.extract || summary;
+        image = w.originalimage?.source || w.thumbnail?.source || null;
+        wikiUrl = w.content_urls?.desktop?.page || null;
+      }
+    } catch {
+      // ignore
+    }
+
+    try {
+      const fdaRes = await fetch(
+        `https://api.fda.gov/drug/label.json?search=indications_and_usage:${encodeURIComponent(cleanTerm)}&limit=4`
+      );
+      if (fdaRes.ok) {
+        const f = await fdaRes.json();
+        medicines = (f.results || [])
+          .map((r) => ({
+            name:
+              r.openfda?.generic_name?.[0] ||
+              r.openfda?.brand_name?.[0] ||
+              "FDA-Listed Medication",
+            purpose:
+              (r.indications_and_usage?.[0] || "").slice(0, 180) + "...",
+          }))
+          .filter((m) => m.name);
+      }
+    } catch {
+      // ignore
+    }
+
+    setLiveDetail({
+      name: item.name,
+      code: item.code,
+      summary,
+      image,
+      medicines,
+      wikiUrl,
+    });
+    setLoadingDetail(false);
+  };
+
+  // 1. Live Disease Detail View
+  if (liveDetail) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <button
+          onClick={() => setLiveDetail(null)}
+          className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:underline"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Disease Library
+        </button>
+
+        <div className="bg-white dark:bg-neutral-950 rounded-2xl border-2 border-black dark:border-neutral-800 p-6 sm:p-8 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border-b border-neutral-200 dark:border-neutral-800 pb-6">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded bg-black text-white dark:bg-red-600 text-xs font-bold">
+                  ICD-10-CM: {liveDetail.code}
+                </span>
+                <span className="text-xs font-semibold text-red-600 uppercase tracking-wider">
+                  Live Open-Source Library
+                </span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-black">
+                {liveDetail.name}
+              </h1>
+
+              <div className="pt-2">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  What Happened (Overview & Pathophysiology)
+                </h2>
+                {loadingDetail ? (
+                  <div className="flex items-center gap-2 text-sm text-neutral-500">
+                    <Loader2 className="w-4 h-4 animate-spin text-red-600" />
+                    Fetching from Wikipedia & OpenFDA...
+                  </div>
+                ) : (
+                  <p className="text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+                    {liveDetail.summary}
+                  </p>
+                )}
+              </div>
+
+              {liveDetail.wikiUrl && (
+                <a
+                  href={liveDetail.wikiUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:underline"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  Read Full Wikipedia Medical Article →
+                </a>
+              )}
+            </div>
+
+            {/* Microscope / Clinical Image */}
+            <div className="lg:col-span-5 bg-black text-white rounded-xl p-4 border-2 border-red-600 flex flex-col items-center justify-center text-center">
+              {liveDetail.image ? (
+                <img
+                  src={liveDetail.image}
+                  alt={liveDetail.name}
+                  className="w-full max-h-60 object-contain rounded-lg bg-white/5"
+                />
+              ) : (
+                <div className="py-10 flex flex-col items-center">
+                  <Microscope className="w-12 h-12 text-red-500 mb-2" />
+                  <span className="text-xs text-neutral-400">
+                    No Wikimedia microscope image available for this code
+                  </span>
+                </div>
+              )}
+              <div className="text-[11px] font-bold uppercase tracking-wider text-red-400 mt-2">
+                Microscope / Clinical Visual (Wikimedia)
+              </div>
+            </div>
+          </div>
+
+          {/* What Medicine to Keep / Use */}
+          <div className="space-y-3">
+            <h2 className="text-lg font-bold flex items-center gap-2">
+              <Pill className="w-5 h-5 text-red-600" />
+              What Medicine to Keep / Use (OpenFDA Live Data)
+            </h2>
+            {liveDetail.medicines.length === 0 ? (
+              <p className="text-sm text-neutral-500">
+                No direct FDA label match found for "{liveDetail.name}". Consult
+                a clinician or search by generic drug name.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {liveDetail.medicines.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900"
+                  >
+                    <div className="font-bold text-sm text-red-600 uppercase">
+                      {m.name}
+                    </div>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+                      {m.purpose}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. Local Curated Disease Detail View
+  const selected = ARTICLES.find((a) => a.id === selectedId);
   if (selected) {
     const sections = mode === "plain" ? selected.plainLanguage : selected.clinical;
     return (
@@ -29,7 +247,7 @@ export default function DiseaseDirectory() {
           className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Disease Directory
+          Back to Disease Library
         </button>
 
         <div className="bg-white dark:bg-neutral-950 rounded-2xl border-2 border-black dark:border-neutral-800 p-6 sm:p-8 space-y-6">
@@ -53,19 +271,10 @@ export default function DiseaseDirectory() {
               </p>
             </div>
 
-            {/* Medical Visual Card */}
             <div className="lg:col-span-4 bg-black text-white rounded-xl p-5 border-2 border-red-600 flex flex-col items-center justify-center text-center">
-              <svg
-                viewBox="0 0 120 80"
-                className="w-28 h-20 text-red-500 mb-2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-              >
-                <path d="M10 40 H35 L45 15 L58 65 L70 30 L80 40 H110" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <Microscope className="w-12 h-12 text-red-500 mb-2" />
               <div className="text-xs font-bold uppercase tracking-wider text-red-400">
-                {selected.specialty} Diagram
+                {selected.specialty} Visual
               </div>
               <div className="text-[11px] text-neutral-400 mt-0.5">
                 {selected.title} ({selected.icd11})
@@ -144,52 +353,97 @@ export default function DiseaseDirectory() {
     );
   }
 
+  // 3. Main Disease Library View
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
-            Disease Directory
+            Global Disease Library
           </h1>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            Click any disease to view full clinical data, plain-language summary,
-            and medical diagram.
+            Search <strong>thousands of diseases</strong> live from{" "}
+            <strong>NIH ICD-10-CM</strong>, <strong>Wikipedia</strong>{" "}
+            (microscope images & pathophysiology), and{" "}
+            <strong>OpenFDA</strong> (medicines).
           </p>
         </div>
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter diseases, ICD-11..."
-            className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-red-600"
-          />
-        </div>
+
+        <form onSubmit={searchOpenLibrary} className="flex gap-2 w-full md:w-auto">
+          <div className="relative flex-1 md:w-72">
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search any disease (e.g. Malaria, Asthma)..."
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-red-600"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={searchingLive}
+            className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition shrink-0"
+          >
+            {searchingLive ? "Searching..." : "Search All"}
+          </button>
+        </form>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filtered.map((art) => (
-          <button
-            key={art.id}
-            onClick={() => setSelectedId(art.id)}
-            className="text-left bg-white dark:bg-neutral-950 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 hover:border-red-600 p-5 transition"
-          >
-            <div className="flex items-center justify-between text-xs mb-2">
-              <span className="px-2 py-0.5 rounded bg-black text-white dark:bg-red-600 font-bold">
-                {art.specialty}
-              </span>
-              <span className="font-mono text-neutral-500">{art.icd11}</span>
-            </div>
-            <h2 className="font-bold text-lg">{art.title}</h2>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1.5 line-clamp-2">
-              {art.summary}
-            </p>
-            <div className="mt-3 text-xs font-bold text-red-600">
-              View Full Data & Diagram →
-            </div>
-          </button>
-        ))}
+      {/* Live NIH ICD-10-CM Results */}
+      {liveResults.length > 0 && (
+        <div className="space-y-3">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-red-600">
+            Live Open-Source Library Results ({liveResults.length})
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {liveResults.map((item) => (
+              <button
+                key={item.code}
+                onClick={() => openLiveDisease(item)}
+                className="text-left bg-white dark:bg-neutral-950 rounded-xl border-2 border-black dark:border-neutral-800 hover:border-red-600 p-4 transition"
+              >
+                <div className="text-xs font-mono font-bold text-red-600">
+                  ICD-10: {item.code}
+                </div>
+                <div className="font-bold text-sm mt-1">{item.name}</div>
+                <div className="text-xs text-neutral-500 mt-2">
+                  Click for microscope image, what happened & medicines →
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Curated MedWiki Diseases */}
+      <div className="space-y-3">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-500">
+          Curated MedWiki Articles ({filteredLocal.length})
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredLocal.map((art) => (
+            <button
+              key={art.id}
+              onClick={() => setSelectedId(art.id)}
+              className="text-left bg-white dark:bg-neutral-950 rounded-xl border-2 border-neutral-200 dark:border-neutral-800 hover:border-red-600 p-5 transition"
+            >
+              <div className="flex items-center justify-between text-xs mb-2">
+                <span className="px-2 py-0.5 rounded bg-black text-white dark:bg-red-600 font-bold">
+                  {art.specialty}
+                </span>
+                <span className="font-mono text-neutral-500">{art.icd11}</span>
+              </div>
+              <h2 className="font-bold text-lg">{art.title}</h2>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1.5 line-clamp-2">
+                {art.summary}
+              </p>
+              <div className="mt-3 text-xs font-bold text-red-600">
+                View Full Data & Visual →
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
