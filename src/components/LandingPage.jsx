@@ -79,6 +79,9 @@ export default function LandingPage({
             <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none">
               MED<span className="text-black dark:text-white">WIKI</span>
             </h1>
+          <div className="max-w-3xl mx-auto">
+            <img src={`${import.meta.env.BASE_URL}banner.png`} alt="MedWiki Banner" className="w-full rounded-2xl border-2 border-red-600 shadow-2xl bg-white" />
+          </div>
           </div>
           <p className="max-w-2xl mx-auto text-sm sm:text-base text-neutral-300">
             The Free, Open-Source Medical Wikipedia. Dual-audience articles (
