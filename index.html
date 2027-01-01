@@ -2,9 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>medwiki</title>
+    <title>MedWiki — Open-Source Medical Wikipedia & Live Global Health Data</title>
+    <meta
+      name="description"
+      content="MedWiki is a free, open-source Medical Wikipedia for the public and clinicians. Explore peer-reviewed disease articles (ICD-11, MeSH), live global birth & death rates, and WHO epidemiology data."
+    />
+    <meta
+      name="keywords"
+      content="medical wikipedia, open source medical encyclopedia, global birth rate, global death rate, WHO top causes of death, ICD-11, MeSH, health data, MedWiki"
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social / AI Search -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MedWiki — Open-Source Medical Wikipedia" />
+    <meta
+      property="og:description"
+      content="Free, peer-reviewed medical encyclopedia with Plain Language & Clinical views, live global birth/death rates, and open WHO health data."
+    />
+    <meta property="og:url" content="https://github.com/XUERUS/medwiki" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MedWiki — Open-Source Medical Wikipedia" />
+    <meta
+      name="twitter:description"
+      content="Explore diseases, drugs, ICD-11 codes, and live global birth & death rates."
+    />
+
+    <!-- JSON-LD Structured Data for Google & AI Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalWebPage",
+        "name": "MedWiki — Open-Source Medical Wikipedia",
+        "description": "Free, open-source medical encyclopedia with dual-audience articles, live global birth and death rates, and WHO epidemiology data.",
+        "url": "https://github.com/XUERUS/medwiki",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "about": {
+          "@type": "MedicalCondition",
+          "name": "Global Public Health & Medical Encyclopedia"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://github.com/XUERUS/medwiki?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

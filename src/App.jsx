@@ -16,6 +16,7 @@ import {
   BarChart3,
   Users,
   Database,
+  Home,
 } from "lucide-react";
 import { ARTICLES, SPECIALTIES } from "./data/articles";
 import {
@@ -24,10 +25,11 @@ import {
   OPEN_DATA_SOURCES,
   CONTRIBUTION_ROLES,
 } from "./data/globalHealthData";
+import LandingPage from "./components/LandingPage";
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
-  const [activeTab, setActiveTab] = useState("encyclopedia"); // 'encyclopedia' | 'data' | 'contribute'
+  const [activeTab, setActiveTab] = useState("home"); // 'home' | 'encyclopedia' | 'data' | 'contribute'
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSpecialty, setSelectedSpecialty] = useState("All");
   const [selectedArticleId, setSelectedArticleId] = useState(ARTICLES[0].id);
@@ -95,6 +97,17 @@ export default function App() {
 
           {/* Navigation Tabs */}
           <nav className="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+            <button
+              onClick={() => setActiveTab("home")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
+                activeTab === "home"
+                  ? "bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+              }`}
+            >
+              <Home className="w-4 h-4" />
+              Home
+            </button>
             <button
               onClick={() => setActiveTab("encyclopedia")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
@@ -201,6 +214,21 @@ export default function App() {
           </span>
         </div>
       </div>
+
+      {/* TAB 0: LANDING PAGE */}
+      {activeTab === "home" && (
+        <LandingPage
+          onSearchSubmit={(q) => {
+            setSearchQuery(q);
+            setActiveTab("encyclopedia");
+          }}
+          onSelectArticle={(id) => {
+            setSelectedArticleId(id);
+            setActiveTab("encyclopedia");
+          }}
+          onNavigate={(tab) => setActiveTab(tab)}
+        />
+      )}
 
       {/* TAB 1: ENCYCLOPEDIA */}
       {activeTab === "encyclopedia" && (

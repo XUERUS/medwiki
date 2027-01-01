@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xuerus.github.io/medwiki/sitemap.xml
