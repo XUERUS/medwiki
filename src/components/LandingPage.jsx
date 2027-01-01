@@ -17,7 +17,6 @@ import logoImg from "../assets/logo.png";
 import { ARTICLES, SPECIALTIES } from "../data/articles";
 import {
   DOWNLOADED_DATASETS,
-  FREE_MEDICAL_APIS,
 } from "../data/globalHealthData";
 
 const BIRTHS_PER_SEC = 4.28;

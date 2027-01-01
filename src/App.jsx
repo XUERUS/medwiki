@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, Suspense, lazy } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Search,
   BookOpen,
@@ -11,7 +11,6 @@ import {
   FileEdit,
   ExternalLink,
   X,
-  HeartPulse,
   GitPullRequest,
   BarChart3,
   Users,
