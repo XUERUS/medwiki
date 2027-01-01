@@ -8,7 +8,8 @@
 
 **MedWiki** is a **100% free, zero-budget, open-source Medical Wikipedia & Global Disease Library** built for everyone—patients, students, clinicians, and researchers.
 
-🌐 **Live Website**: [https://xuerus.github.io/medwiki/](https://xuerus.github.io/medwiki/)
+🌐 **Live Website**: [https://xuerus.github.io/medwiki/](https://xuerus.github.io/medwiki/)  
+🎬 **Cinematic Promo Video**: [Watch MedWiki Promo & Voiceover](https://xuerus.github.io/medwiki/promo/medwiki_promo.html) ([Script](public/promo/medwiki_promo_script.md))
 
 ---
 

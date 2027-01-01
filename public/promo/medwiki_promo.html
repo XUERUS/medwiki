@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedWiki — Cinematic Promo Video</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #050505;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .player {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 2px solid #dc2626;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(220, 38, 38, 0.25);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.8s ease, transform 1.2s ease;
+    }
+    .scene.active { opacity: 1; transform: scale(1); }
+    h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; letter-spacing: -0.03em; }
+    .red { color: #dc2626; }
+    .sub { color: #a3a3a3; font-size: clamp(0.9rem, 2vw, 1.25rem); margin-top: 12px; max-width: 680px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #dc2626;
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 680px; margin-top: 24px; }
+    .card {
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card.red-border { border-color: #dc2626; }
+    .num { font-size: 2rem; font-weight: 900; font-family: monospace; margin-top: 6px; }
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    button {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #b91c1c; }
+    .progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: #dc2626;
+      width: 0%;
+      transition: width 0.2s linear;
+    }
+  </style>
+</head>
+<body>
+  <div class="player">
+    <div class="scene active" id="s0">
+      <div class="badge">Open-Source Medical Encyclopedia</div>
+      <h1>MED<span class="red">WIKI</span></h1>
+      <p class="sub">Free, peer-reviewed medical knowledge for patients, students, and clinicians.</p>
+    </div>
+
+    <div class="scene" id="s1">
+      <div class="badge">Real-Time Global Vitals</div>
+      <h1>Live Birth &amp; <span class="red">Death Rates</span></h1>
+      <div class="cards">
+        <div class="card">
+          <div style="font-size:12px;color:#4ade80;font-weight:700;">LIVE BIRTHS (UN WPP)</div>
+          <div class="num" id="bCount">16.97 / 1k</div>
+        </div>
+        <div class="card red-border">
+          <div style="font-size:12px;color:#f87171;font-weight:700;">LIVE DEATHS (WHO)</div>
+          <div class="num" id="dCount">7.70 / 1k</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene" id="s2">
+      <div class="badge">NIH · Wikipedia · OpenFDA</div>
+      <h1>Global <span class="red">Disease Library</span></h1>
+      <p class="sub">Search thousands of diseases. View Wikimedia microscope images, pathophysiology, and FDA-approved medicines in one click.</p>
+    </div>
+
+    <div class="scene" id="s3">
+      <div class="badge">100% Free &amp; Open-Source</div>
+      <h1>xuerus.github.io/<span class="red">medwiki</span></h1>
+      <p class="sub">Learn · Explore · Heal — Everyone Can Help.</p>
+    </div>
+
+    <div class="progress-bar" id="prog"></div>
+  </div>
+
+  <div class="controls">
+    <button id="playBtn">▶ Play Cinematic Promo</button>
+    <span style="font-size:13px;color:#a3a3a3;" id="timeLabel">0:00 / 0:30</span>
+  </div>
+
+  <audio id="vo" src="medwiki_voiceover.mp3"></audio>
+
+  <script>
+    const vo = document.getElementById("vo");
+    const btn = document.getElementById("playBtn");
+    const prog = document.getElementById("prog");
+    const timeLabel = document.getElementById("timeLabel");
+    const scenes = [0, 1, 2, 3].map(i => document.getElementById("s" + i));
+
+    function showScene(idx) {
+      scenes.forEach((s, i) => s.classList.toggle("active", i === idx));
+    }
+
+    btn.onclick = () => {
+      if (vo.paused) {
+        vo.play();
+        btn.textContent = "⏸ Pause";
+      } else {
+        vo.pause();
+        btn.textContent = "▶ Play Cinematic Promo";
+      }
+    };
+
+    vo.ontimeupdate = () => {
+      const t = vo.currentTime;
+      const d = vo.duration || 30;
+      prog.style.width = ((t / d) * 100) + "%";
+      timeLabel.textContent = `0:${String(Math.floor(t)).padStart(2, "0")} / 0:${String(Math.floor(d)).padStart(2, "0")}`;
+      if (t < 6) showScene(0);
+      else if (t < 15) showScene(1);
+      else if (t < 24) showScene(2);
+      else showScene(3);
+    };
+
+    vo.onended = () => { btn.textContent = "↻ Replay Promo"; };
+  </script>
+</body>
+</html>
