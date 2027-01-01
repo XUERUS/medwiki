@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import {
   Search,
   Baby,
-  Activity,
+  Skull,
   ArrowRight,
   BookOpen,
   BarChart3,
