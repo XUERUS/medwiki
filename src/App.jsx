@@ -99,7 +99,7 @@ export default function App() {
               onClick={() => setActiveTab("home")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "home"
-                  ? "bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -110,7 +110,7 @@ export default function App() {
               onClick={() => setActiveTab("encyclopedia")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "encyclopedia"
-                  ? "bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -121,7 +121,7 @@ export default function App() {
               onClick={() => setActiveTab("data")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "data"
-                  ? "bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -132,7 +132,7 @@ export default function App() {
               onClick={() => setActiveTab("contribute")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 activeTab === "contribute"
-                  ? "bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs"
+                  ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
@@ -151,7 +151,7 @@ export default function App() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search ICD-11, MeSH..."
-                  className="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600"
                 />
               </div>
             )}
@@ -160,7 +160,7 @@ export default function App() {
                 setEditSubmitted(false);
                 setShowEditModal(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white transition"
             >
               <GitPullRequest className="w-4 h-4" />
               <span className="hidden sm:inline">Suggest Edit</span>
@@ -191,7 +191,7 @@ export default function App() {
               onClick={() => setActiveTab(t.id)}
               className={`flex-1 py-1.5 text-xs font-medium rounded-md ${
                 activeTab === t.id
-                  ? "bg-teal-600 text-white"
+                  ? "bg-red-600 text-white"
                   : "text-slate-600 dark:text-slate-400"
               }`}
             >
@@ -202,9 +202,9 @@ export default function App() {
       </header>
 
       {/* Medical Disclaimer Banner */}
-      <div className="bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-900/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 text-xs text-amber-900 dark:text-amber-200">
-          <ShieldAlert className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+      <div className="bg-black text-white border-b border-red-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 text-xs">
+          <ShieldAlert className="w-4 h-4 shrink-0 text-red-500" />
           <span>
             <strong>Medical Disclaimer:</strong> MedWiki is an open-source
             educational encyclopedia (CC BY-SA 4.0) using free public health data.
@@ -247,7 +247,7 @@ export default function App() {
                     onClick={() => setSelectedSpecialty(spec)}
                     className={`text-left px-3 py-1.5 rounded-lg text-sm font-medium transition ${
                       selectedSpecialty === spec
-                        ? "bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800"
+                        ? "bg-black text-white dark:bg-red-600 text-red-600 border border-red-600"
                         : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
@@ -291,7 +291,7 @@ export default function App() {
             <article className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
               <div className="border-b border-slate-200 dark:border-slate-800 pb-5 mb-6">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black text-white dark:bg-red-600">
                     {currentArticle.specialty}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -312,7 +312,7 @@ export default function App() {
                     onClick={() => setAudienceMode("plain")}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm font-medium transition ${
                       audienceMode === "plain"
-                        ? "bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs"
+                        ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                     }`}
                   >
@@ -323,7 +323,7 @@ export default function App() {
                     onClick={() => setAudienceMode("clinical")}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm font-medium transition ${
                       audienceMode === "clinical"
-                        ? "bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs"
+                        ? "bg-white dark:bg-slate-900 text-red-600 shadow-xs"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                     }`}
                   >
@@ -365,7 +365,7 @@ export default function App() {
 
                 <aside className="xl:col-span-4 space-y-4">
                   <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 overflow-hidden">
-                    <div className="bg-teal-700 dark:bg-teal-900 text-white px-4 py-2.5 font-semibold text-sm">
+                    <div className="bg-black border-b-2 border-red-600 text-white px-4 py-2.5 font-semibold text-sm">
                       Clinical Infobox
                     </div>
                     <dl className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
@@ -403,7 +403,7 @@ export default function App() {
                             <button
                               key={rel.id}
                               onClick={() => setSelectedArticleId(rel.id)}
-                              className="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-teal-700 dark:text-teal-300 transition"
+                              className="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800/60 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-red-600 transition"
                             >
                               <span>{rel.title}</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -443,7 +443,7 @@ export default function App() {
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {stat.label}
                 </div>
-                <div className="text-3xl font-bold text-teal-600 dark:text-teal-400 mt-2">
+                <div className="text-3xl font-bold text-red-600 mt-2">
                   {stat.value}
                 </div>
                 <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">
@@ -451,7 +451,7 @@ export default function App() {
                 </div>
                 <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
                   <span>{stat.source}</span>
-                  <span className="font-medium text-teal-700 dark:text-teal-300">
+                  <span className="font-medium text-red-600">
                     {stat.trend}
                   </span>
                 </div>
@@ -478,7 +478,7 @@ export default function App() {
                       {d.articleId ? (
                         <button
                           onClick={() => openArticleFromData(d.articleId)}
-                          className="font-medium text-teal-700 dark:text-teal-400 hover:underline text-left"
+                          className="font-medium text-red-600 hover:underline text-left"
                         >
                           {d.name} →
                         </button>
@@ -495,7 +495,7 @@ export default function App() {
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2">
                     <div
-                      className="bg-teal-600 dark:bg-teal-500 h-2 rounded-full"
+                      className="bg-red-600 h-2 rounded-full"
                       style={{ width: `${(d.deathsM / 9.5) * 100}%` }}
                     />
                   </div>
@@ -587,7 +587,7 @@ export default function App() {
                   key={item.role}
                   className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800"
                 >
-                  <h3 className="font-semibold text-teal-700 dark:text-teal-400">
+                  <h3 className="font-semibold text-red-600">
                     {item.role}
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -607,7 +607,7 @@ export default function App() {
                   setEditSubmitted(false);
                   setShowEditModal(true);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium transition"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition"
               >
                 <GitPullRequest className="w-4 h-4" />
                 Submit Article or Data Update
@@ -623,7 +623,7 @@ export default function App() {
           <div className="bg-white dark:bg-slate-900 rounded-xl max-w-lg w-full border border-slate-200 dark:border-slate-800 p-6 shadow-xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-lg flex items-center gap-2">
-                <FileEdit className="w-5 h-5 text-teal-600" />
+                <FileEdit className="w-5 h-5 text-red-600" />
                 Suggest Open-Source Edit
               </h3>
               <button
@@ -669,7 +669,7 @@ export default function App() {
                     required
                     rows={4}
                     placeholder="Describe your update or new dataset and include a public source..."
-                    className="w-full px-3 py-2 text-sm rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-red-600 focus:outline-none"
                   />
                 </div>
                 <div className="flex justify-end gap-2">
@@ -682,7 +682,7 @@ export default function App() {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-sm font-medium rounded-lg bg-teal-600 hover:bg-teal-700 text-white"
+                    className="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 hover:bg-red-700 text-white"
                   >
                     Submit for Peer Review
                   </button>
