@@ -71,16 +71,28 @@ export const DOWNLOADED_DATASETS = [
 
 export const FREE_MEDICAL_APIS = [
   {
+    name: "Wikipedia / WikiProject Medicine REST API",
+    endpoint: "https://en.wikipedia.org/api/rest_v1/page/summary/Hypertension",
+    license: "CC BY-SA 4.0 (Free Open Encyclopedia)",
+    description: "Live Wikipedia medical article summaries, infoboxes, and Wikimedia images.",
+  },
+  {
     name: "WHO Global Health Observatory (GHO) API",
     endpoint: "https://ghoapi.azureedge.net/api/",
     license: "Free Public API (No Key Required)",
     description: "Official WHO disease surveys, mortality, birth rates, and health indicators.",
   },
   {
-    name: "NIH Clinical Tables (ICD-10-CM & Conditions)",
+    name: "Diseases Database (Medical Ontology)",
+    endpoint: "http://www.diseasesdatabase.com/",
+    license: "Free Medical Reference",
+    description: "Cross-referenced index of human diseases, medications, symptoms, and lab findings.",
+  },
+  {
+    name: "NIH Clinical Tables & HealthEducation",
     endpoint: "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search?sf=code,name&terms=diabetes",
     license: "Public Domain (NLM / NIH)",
-    description: "Instant medical condition & ICD-10-CM code lookup API.",
+    description: "Instant medical condition, ICD-10-CM code, and patient health education lookup.",
   },
   {
     name: "OpenFDA Drug & Adverse Events API",
@@ -89,10 +101,10 @@ export const FREE_MEDICAL_APIS = [
     description: "Free FDA drug labeling, adverse events, and recall API.",
   },
   {
-    name: "PubMed E-Utilities API",
+    name: "PubMed E-Utilities & GitHub Open Health",
     endpoint: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=hypertension&retmode=json",
-    license: "Public Domain (NCBI)",
-    description: "Live biomedical literature & peer-reviewed citation search.",
+    license: "Public Domain (NCBI / MIT)",
+    description: "Live biomedical literature citations and open-source GitHub epidemiology datasets.",
   },
 ];
 
