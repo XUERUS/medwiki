@@ -38,6 +38,30 @@ export default function App() {
   const [audienceMode, setAudienceMode] = useState("plain"); // 'plain' | 'clinical'
   const [showEditModal, setShowEditModal] = useState(false);
   const [editSubmitted, setEditSubmitted] = useState(false);
+  const [csvRows, setCsvRows] = useState([]);
+  const [csvFilter, setCsvFilter] = useState("");
+  const [showCsvViewer, setShowCsvViewer] = useState(false);
+
+  const loadCsvInPage = async () => {
+    if (showCsvViewer) {
+      setShowCsvViewer(false);
+      return;
+    }
+    setShowCsvViewer(true);
+    if (csvRows.length > 0) return;
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}data/global_birth_rate_owid.csv`);
+      const text = await res.text();
+      const lines = text.trim().split("\n").slice(1, 501); // first 500 rows for fast UI
+      const parsed = lines.map((line) => {
+        const [entity, code, year, rate] = line.split(",");
+        return { entity, code, year, rate };
+      });
+      setCsvRows(parsed);
+    } catch {
+      setCsvRows([]);
+    }
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
@@ -522,16 +546,66 @@ export default function App() {
                       {ds.source} · {ds.format}
                     </p>
                   </div>
-                  <a
-                    href={ds.path}
-                    download
-                    className="px-4 py-2 rounded-lg bg-black hover:bg-red-600 text-white text-xs font-bold transition"
-                  >
-                    Download CSV
-                  </a>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={loadCsvInPage}
+                      className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition"
+                    >
+                      {showCsvViewer ? "Hide Table" : "View Data in Page"}
+                    </button>
+                    <a
+                      href={`${import.meta.env.BASE_URL}data/global_birth_rate_owid.csv`}
+                      download
+                      className="px-4 py-2 rounded-lg bg-black hover:bg-neutral-800 text-white text-xs font-bold transition"
+                    >
+                      Download CSV
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>
+
+            {showCsvViewer && (
+              <div className="mt-5 space-y-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+                <input
+                  type="text"
+                  value={csvFilter}
+                  onChange={(e) => setCsvFilter(e.target.value)}
+                  placeholder="Filter by country or year (e.g. Nepal, India, 2020)..."
+                  className="w-full sm:w-80 px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                />
+                <div className="max-h-72 overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-black text-white sticky top-0">
+                      <tr>
+                        <th className="px-3 py-2">Country / Entity</th>
+                        <th className="px-3 py-2">Code</th>
+                        <th className="px-3 py-2">Year</th>
+                        <th className="px-3 py-2">Birth Rate (per 1,000)</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                      {csvRows
+                        .filter(
+                          (r) =>
+                            !csvFilter ||
+                            r.entity?.toLowerCase().includes(csvFilter.toLowerCase()) ||
+                            r.year?.includes(csvFilter)
+                        )
+                        .slice(0, 100)
+                        .map((r, i) => (
+                          <tr key={i} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                            <td className="px-3 py-1.5 font-medium">{r.entity}</td>
+                            <td className="px-3 py-1.5 font-mono">{r.code}</td>
+                            <td className="px-3 py-1.5 font-mono">{r.year}</td>
+                            <td className="px-3 py-1.5 font-mono text-red-600 font-bold">{r.rate}</td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Free Public Medical APIs */}
