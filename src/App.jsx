@@ -22,7 +22,8 @@ import { ARTICLES, SPECIALTIES } from "./data/articles";
 import {
   VITAL_STATS,
   TOP_DISEASES,
-  OPEN_DATA_SOURCES,
+  DOWNLOADED_DATASETS,
+  FREE_MEDICAL_APIS,
   CONTRIBUTION_ROLES,
 } from "./data/globalHealthData";
 import LandingPage from "./components/LandingPage";
@@ -224,6 +225,10 @@ export default function App() {
           }}
           onSelectArticle={(id) => {
             setSelectedArticleId(id);
+            setActiveTab("encyclopedia");
+          }}
+          onSelectCategory={(cat) => {
+            setSelectedSpecialty(cat);
             setActiveTab("encyclopedia");
           }}
           onNavigate={(tab) => setActiveTab(tab)}
@@ -502,32 +507,62 @@ export default function App() {
             </div>
           </div>
 
-          {/* Free Open Data Sources */}
+          {/* Downloaded Local Datasets */}
           <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <Database className="w-5 h-5 text-teal-600" />
-              Free & Open-Access Medical Data Sources
+              <Database className="w-5 h-5 text-red-600" />
+              Downloaded Open-Access Datasets (Bundled in Repo)
+            </h2>
+            <div className="space-y-3">
+              {DOWNLOADED_DATASETS.map((ds) => (
+                <div
+                  key={ds.name}
+                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4"
+                >
+                  <div>
+                    <h3 className="font-semibold text-sm">{ds.name}</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {ds.source} · {ds.format}
+                    </p>
+                  </div>
+                  <a
+                    href={ds.path}
+                    download
+                    className="px-4 py-2 rounded-lg bg-black hover:bg-red-600 text-white text-xs font-bold transition"
+                  >
+                    Download CSV
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Free Public Medical APIs */}
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+            <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
+              <Database className="w-5 h-5 text-red-600" />
+              Free Public Medical APIs (Live Endpoints)
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {OPEN_DATA_SOURCES.map((src) => (
+              {FREE_MEDICAL_APIS.map((api) => (
                 <a
-                  key={src.name}
-                  href={src.url}
+                  key={api.name}
+                  href={api.endpoint}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition block"
+                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-red-600 transition block"
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="font-semibold text-sm text-teal-700 dark:text-teal-400">
-                      {src.name}
+                    <h3 className="font-semibold text-sm text-red-600">
+                      {api.name}
                     </h3>
                     <ExternalLink className="w-4 h-4 text-slate-400" />
                   </div>
-                  <div className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 mt-1">
-                    {src.license}
+                  <div className="text-[11px] font-mono text-slate-500 mt-1">
+                    {api.license}
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mt-2">
-                    {src.description}
+                    {api.description}
                   </p>
                 </a>
               ))}

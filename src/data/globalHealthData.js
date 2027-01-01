@@ -30,42 +30,51 @@ export const VITAL_STATS = [
 ];
 
 export const TOP_DISEASES = [
-  { rank: 1, name: "Ischaemic Heart Disease", deathsM: 9.5, share: "16%", type: "NCD", articleId: "hypertension" },
-  { rank: 2, name: "Stroke", deathsM: 6.8, share: "11%", type: "NCD", articleId: "ischemic-stroke" },
-  { rank: 3, name: "Chronic Obstructive Pulmonary Disease (COPD)", deathsM: 3.6, share: "6%", type: "NCD", articleId: null },
-  { rank: 4, name: "Lower Respiratory Infections", deathsM: 2.7, share: "4.4%", type: "Communicable", articleId: null },
-  { rank: 5, name: "Alzheimer's Disease & Dementias", deathsM: 2.1, share: "3.4%", type: "NCD", articleId: null },
-  { rank: 6, name: "Diabetes Mellitus", deathsM: 2.0, share: "3.3%", type: "NCD", articleId: "type-2-diabetes" },
-  { rank: 7, name: "Trachea, Bronchus & Lung Cancers", deathsM: 1.8, share: "3.0%", type: "NCD", articleId: null },
-  { rank: 8, name: "Hypertensive Heart Disease", deathsM: 1.6, share: "2.6%", type: "NCD", articleId: "hypertension" },
-  { rank: 9, name: "Kidney Diseases", deathsM: 1.4, share: "2.3%", type: "NCD", articleId: null },
-  { rank: 10, name: "Diarrhoeal Diseases", deathsM: 1.2, share: "2.0%", type: "Communicable", articleId: null },
+  { rank: 1, name: "Ischaemic Heart Disease", deathsM: 9.5, share: "16%", type: "Cardiology", articleId: "hypertension" },
+  { rank: 2, name: "Stroke", deathsM: 6.8, share: "11%", type: "Neurology", articleId: "ischemic-stroke" },
+  { rank: 3, name: "Chronic Obstructive Pulmonary Disease (COPD)", deathsM: 3.6, share: "6%", type: "Respiratory", articleId: null },
+  { rank: 4, name: "Lower Respiratory Infections", deathsM: 2.7, share: "4.4%", type: "Infectious Disease", articleId: null },
+  { rank: 5, name: "Alzheimer's Disease & Dementias", deathsM: 2.1, share: "3.4%", type: "Neurology", articleId: null },
+  { rank: 6, name: "Diabetes Mellitus", deathsM: 2.0, share: "3.3%", type: "Endocrinology", articleId: "type-2-diabetes" },
+  { rank: 7, name: "Trachea, Bronchus & Lung Cancers", deathsM: 1.8, share: "3.0%", type: "Oncology", articleId: null },
+  { rank: 8, name: "Hypertensive Heart Disease", deathsM: 1.6, share: "2.6%", type: "Cardiology", articleId: "hypertension" },
+  { rank: 9, name: "Kidney Diseases", deathsM: 1.4, share: "2.3%", type: "Nephrology", articleId: null },
+  { rank: 10, name: "Diarrhoeal Diseases", deathsM: 1.2, share: "2.0%", type: "Infectious Disease", articleId: null },
 ];
 
-export const OPEN_DATA_SOURCES = [
+export const DOWNLOADED_DATASETS = [
   {
-    name: "WHO Global Health Observatory (GHO)",
-    license: "CC BY-NC-SA 3.0 IGO / Open Data",
-    description: "Official global disease surveys, mortality, birth rates, and ICD-11 classifications.",
-    url: "https://www.who.int/data/gho",
+    name: "Global Long-Run Birth Rate Dataset (1950–2023)",
+    format: "CSV (537 KB — Bundled Locally)",
+    source: "Our World in Data / UN WPP",
+    path: "/data/global_birth_rate_owid.csv",
+  },
+];
+
+export const FREE_MEDICAL_APIS = [
+  {
+    name: "WHO Global Health Observatory (GHO) API",
+    endpoint: "https://ghoapi.azureedge.net/api/",
+    license: "Free Public API (No Key Required)",
+    description: "Official WHO disease surveys, mortality, birth rates, and health indicators.",
   },
   {
-    name: "Our World in Data (Health)",
-    license: "CC BY 4.0 (Free to use & share)",
-    description: "Clean CSV/JSON datasets on global birth rates, death rates, life expectancy, and disease burden.",
-    url: "https://ourworldindata.org/health-meta",
+    name: "NIH Clinical Tables (ICD-10-CM & Conditions)",
+    endpoint: "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search?sf=code,name&terms=diabetes",
+    license: "Public Domain (NLM / NIH)",
+    description: "Instant medical condition & ICD-10-CM code lookup API.",
   },
   {
-    name: "PubMed & NLM MeSH",
-    license: "Public Domain / Open Access",
-    description: "Free biomedical literature citations and standardized Medical Subject Headings.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/",
-  },
-  {
-    name: "OpenFDA",
+    name: "OpenFDA Drug & Adverse Events API",
+    endpoint: "https://api.fda.gov/drug/label.json?search=openfda.generic_name:metformin&limit=1",
     license: "Public Domain (CC0)",
-    description: "Free APIs for drug adverse events, labeling, and recalls.",
-    url: "https://open.fda.gov/",
+    description: "Free FDA drug labeling, adverse events, and recall API.",
+  },
+  {
+    name: "PubMed E-Utilities API",
+    endpoint: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=hypertension&retmode=json",
+    license: "Public Domain (NCBI)",
+    description: "Live biomedical literature & peer-reviewed citation search.",
   },
 ];
 
