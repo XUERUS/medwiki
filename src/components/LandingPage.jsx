@@ -214,7 +214,7 @@ export default function LandingPage({
                 className="w-14 h-14 rounded-2xl object-cover bg-white border-2 border-white"
               />
               <span className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center border-2 border-black">
-                <Activity className="w-4 h-4" />
+                <Skull className="w-4 h-4" />
               </span>
             </div>
           </div>
