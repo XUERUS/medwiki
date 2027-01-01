@@ -209,6 +209,7 @@ export default function App() {
             { id: "home", label: "Home" },
             { id: "encyclopedia", label: "Wiki" },
             { id: "diseases", label: "Diseases" },
+            { id: "wiki-db", label: "Wiki Medical" },
             { id: "data", label: "Data" },
             { id: "contribute", label: "Help" },
           ].map((t) => (

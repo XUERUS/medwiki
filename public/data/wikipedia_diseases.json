@@ -1,0 +1,135 @@
+[
+  {
+    "title": "Cancer",
+    "description": "Group of diseases involving cell growth",
+    "extract": "Cancer is a group of diseases involving uncontrolled cell growth typically resulting in tumors with the potential to invade or spread to other parts of the body. These malignant tumors contrast with benign tumors, which do not spread. Over 100 types of cancers affect multicellular organisms, including humans.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/Tumor_Mesothelioma2_legend.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Cancer"
+  },
+  {
+    "title": "Hypertension",
+    "description": "Long-term high blood pressure in the arteries",
+    "extract": "Hypertension, also known as high blood pressure, is a long-term medical condition in which the blood pressure in the arteries is persistently elevated. High blood pressure usually does not cause symptoms itself. It is, however, a major risk factor for stroke, coronary artery disease, heart failure, atrial fibrillation, peripheral arterial disease, vision loss, chronic kidney disease, and dementia. Hypertension is a major cause of premature death worldwide.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Grade_1_hypertension.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Hypertension"
+  },
+  {
+    "title": "Diabetes",
+    "description": "Group of endocrine diseases characterized by high blood sugar levels",
+    "extract": "Diabetes mellitus, commonly known as diabetes, is a group of common endocrine diseases characterized by sustained high blood sugar levels. Diabetes tends to progress in severity, and is due to either a reduced production of the hormone insulin by the pancreas or unresponsiveness of bodily cells to insulin's effects. Classic symptoms include the three Ps: polydipsia, polyuria, and polyphagia, together with weight loss and blurred vision. If left untreated, the disease can lead to many health complications, including disorders of the cardiovascular system, eye, kidney, and nerves.",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Blue_circle_for_diabetes.svg/250px-Blue_circle_for_diabetes.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Diabetes"
+  },
+  {
+    "title": "Malaria",
+    "description": "Mosquito-borne disease",
+    "extract": "Malaria is a mosquito-borne infectious disease that is spread by the bite of Anopheles mosquitoes. The symptoms typically include fever, fatigue, vomiting, and headaches. In severe cases, jaundice, seizures, coma, or death may occur. Symptoms usually begin 10 to 15 days after contracting the infection. Those who survive may develop partial immunity, being susceptible to reinfection although with milder symptoms. This partial resistance disappears over months to years if there is no continuing exposure.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Malaria_Parasite_Connecting_to_Human_Red_Blood_Cell_%2834034143483%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Malaria"
+  },
+  {
+    "title": "Tuberculosis",
+    "description": "Infectious disease",
+    "extract": "Tuberculosis (TB), known historically as consumption, is a contagious infection usually caused by Mycobacterium tuberculosis (MTB) bacteria. It often initially infects the lungs, but can spread to other parts of the body. Most infections show no symptoms, in which case tuberculosis is considered to be inactive or latent. A small proportion of latent infections progress to active disease that, if left untreated, can be fatal. Typical symptoms of active TB are chronic cough with blood-containing mucus, fever, night sweats, and weight loss. Infection of other organs can cause a wide range of symptoms.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Tuberculosis-x-ray-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Tuberculosis"
+  },
+  {
+    "title": "Asthma",
+    "description": "Long-term inflammatory disease of the airways of the lungs",
+    "extract": "Asthma is a common long-term inflammatory disease of the airways. It is characterized by variable and recurring symptoms and reduced lung function. Symptoms include episodes of wheezing, coughing, chest tightness, and shortness of breath. A sudden worsening of asthma symptoms sometimes called an asthma attack or an asthma exacerbation can occur when allergens, pollen, dust, or other particles are inhaled into the lungs, causing the bronchioles to constrict and produce mucus, which then restricts oxygen flow to the alveoli. These may occur a few times a day or a few times per week. Depending on the person, asthma symptoms may become worse at night or with exercise.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Asthma_%28Lungs%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Asthma"
+  },
+  {
+    "title": "Pneumonia",
+    "description": "Inflammation of the alveoli of the lungs",
+    "extract": "Pneumonia is an inflammatory condition of the lung primarily affecting the small air sacs known as alveoli. Symptoms typically include some combination of productive or dry cough, chest pain, fever, and difficulty breathing. The severity of the condition is variable.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/81/Chest_radiograph_in_influensa_and_H_influenzae%2C_posteroanterior%2C_annotated.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Pneumonia"
+  },
+  {
+    "title": "Stroke",
+    "description": "Death of a region of brain cells due to poor blood flow",
+    "extract": "A stroke, also referred to as a cerebrovascular accident, is a medical condition in which blood flow to a part of the brain is reduced or blocked, causing cell death. There are two main types of stroke: ischemic, due to lack of blood flow, and hemorrhagic, due to bleeding. Both cause parts of the brain to stop functioning properly.",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/MCA_Territory_Infarct.svg/330px-MCA_Territory_Infarct.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Stroke"
+  },
+  {
+    "title": "Coronary artery disease",
+    "description": "Reduction of blood flow to the heart",
+    "extract": "Coronary artery disease (CAD), also called coronary heart disease (CHD), or ischemic heart disease (IHD), is a type of heart disease involving the reduction of blood flow to the cardiac muscle due to the presence of atheromatous plaques in the arteries of the heart. It is the most common of the cardiovascular diseases. CAD can cause stable angina, unstable angina, myocardial ischemia, and myocardial infarction.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Blausen_0259_CoronaryArteryDisease_02.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Coronary_artery_disease"
+  },
+  {
+    "title": "Alzheimer's disease",
+    "description": "Most common cause of dementia",
+    "extract": "Alzheimer's disease (AD) is a neurodegenerative disease and is the most common form of dementia, accounting for around 60\u201370% of cases. The most common early symptom is difficulty in remembering recent events. As the disease advances, symptoms can include problems with language, disorientation, mood swings, loss of motivation, self-neglect, and behavioral issues. As a person's condition declines, they often withdraw from family and society. Gradually, bodily functions are lost, ultimately leading to death. The median life expectancy following diagnosis of dementia is 3.2 to 6.6 years. Co-occurring movement disorder, also known as extrapyramidal signs, multiplies risk of death by 1.6.",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Brain-ALZH.svg/3840px-Brain-ALZH.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Alzheimer's_disease"
+  },
+  {
+    "title": "COVID-19",
+    "description": "Contagious disease caused by SARS-CoV-2",
+    "extract": "Coronavirus disease 2019 (COVID-19) is a contagious disease caused by the coronavirus SARS-CoV-2. Starting in January 2020, the disease spread worldwide, resulting in the COVID-19 pandemic. Since then, it has continued to circulate globally, causing repeated waves of infection.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/48/Fphar-11-00937-g001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/COVID-19"
+  },
+  {
+    "title": "Hepatitis",
+    "description": "Inflammation of the liver",
+    "extract": "Hepatitis is inflammation of the liver tissue. Some people or animals with hepatitis have no symptoms, whereas others develop yellow discoloration of the skin and whites of the eyes (jaundice), poor appetite, vomiting, tiredness, abdominal pain, and diarrhea. Hepatitis is acute if it resolves within six months, and chronic if it lasts longer than six months. Acute hepatitis can resolve on its own, progress to chronic hepatitis, or (rarely) result in acute liver failure. Chronic hepatitis may progress to scarring of the liver (cirrhosis), liver failure, and liver cancer.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/Alcoholic_hepatitis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Hepatitis"
+  },
+  {
+    "title": "Anemia",
+    "description": "Reduced ability of blood to carry oxygen",
+    "extract": "Anemia is a blood disorder in which the blood has a reduced ability to carry oxygen. This can be due to a lower than normal number of red blood cells, a reduction in the amount of hemoglobin available for oxygen transport, or abnormalities in hemoglobin that impair its function.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Iron_deficiency_anemia_blood_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Anemia"
+  },
+  {
+    "title": "Epilepsy",
+    "description": "Group of neurological disorders causing seizures",
+    "extract": "Epilepsy is a group of non-communicable neurological disorders characterized by recurrent epileptic seizures. An epileptic seizure is the clinical manifestation of an abnormal, excessive, and synchronized electrical discharge in the neurons. The occurrence of two or more unprovoked seizures defines epilepsy. The occurrence of just one seizure may warrant the definition in a more clinical usage where recurrence may be able to be prejudged.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Spike-waves.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Epilepsy"
+  },
+  {
+    "title": "Migraine",
+    "description": "Disorder resulting in recurrent moderate\u2013severe headaches",
+    "extract": "Migraine is a neurological disorder that causes moderate-to-severe headaches. The pain often affects one side of the head, but can affect both. It is generally associated with nausea, light sensitivity and sound sensitivity. Other symptoms may include dizziness, vomiting, and difficulty thinking. In some cases, a migraine attack begins with a period of sensory disturbance known as an aura. Some people experience occasional attacks, while others have frequent headaches. In some cases, frequent use of pain medications may lead to medication overuse headache.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Migraine.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Migraine"
+  },
+  {
+    "title": "Dengue fever",
+    "description": "Mosquito-borne disease",
+    "extract": "Dengue fever is a mosquito-borne disease caused by dengue virus. Most cases result in either no or mild symptoms. Symptoms typically begin 3 to 14 days after infection. They may include a high fever, headache, vomiting, muscle and joint pains, and a characteristic skin itching and skin rash. Recovery generally takes two to seven days. In a small proportion of cases, the disease develops into severe dengue with bleeding, low levels of blood platelets, blood plasma leakage, and dangerously low blood pressure.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/91/Denguerash.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Dengue_fever"
+  },
+  {
+    "title": "Sepsis",
+    "description": "Life-threatening response to infection",
+    "extract": "Sepsis, also known as septicemia is a potentially life-threatening condition that arises when the body's dysregulated response to infection causes injury to its own tissues and organs.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/Sepsis-Mikrothomben1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Sepsis"
+  },
+  {
+    "title": "Anaphylaxis",
+    "description": "Life-threatening allergic reaction",
+    "extract": "Anaphylaxis is a serious and potentially fatal allergic reaction that can progress rapidly. It typically causes more than one of the following: an itchy rash, throat closing due to swelling that can obstruct or stop breathing; severe tongue swelling that can also interfere with or stop breathing; shortness of breath, vomiting, lightheadedness, loss of consciousness, low blood pressure, and medical shock. Symptoms typically start in minutes to hours.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Angioedema2010.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Anaphylaxis"
+  },
+  {
+    "title": "Chronic kidney disease",
+    "description": "Abnormal kidney structure or gradual loss of kidney function",
+    "extract": "Chronic kidney disease (CKD) is a type of long-term kidney disease, defined by the sustained presence of abnormal kidney function and/or abnormal kidney structure. To meet the criteria for CKD, the abnormalities must be present for at least three months. Early in the course of CKD, patients are usually asymptomatic, but can be diagnosed via proteinuria. At later stages, the symptoms may include leg swelling, feeling tired, vomiting, loss of appetite, and confusion. Complications can relate to hormonal dysfunction of the kidneys and include high blood pressure, insulin resistance, bone disease, and anemia. CKD patients have markedly increased cardiovascular complications with increased risks of death and hospitalization. CKD can lead to end-stage kidney failure requiring kidney dialysis or kidney transplantation.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/CKD_-_Chronic_kidney_disease.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "url": "https://en.wikipedia.org/wiki/Chronic_kidney_disease"
+  }
+]
