@@ -203,19 +203,21 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Nav */}
-        <div className="md:hidden flex border-t border-slate-200 dark:border-slate-800 px-4 py-1.5 gap-2">
+        {/* Mobile & Tablet Nav */}
+        <div className="md:hidden flex overflow-x-auto border-t border-slate-200 dark:border-slate-800 px-3 py-1.5 gap-1.5">
           {[
-            { id: "encyclopedia", label: "Encyclopedia" },
-            { id: "data", label: "Global Data" },
+            { id: "home", label: "Home" },
+            { id: "encyclopedia", label: "Wiki" },
+            { id: "diseases", label: "Diseases" },
+            { id: "data", label: "Data" },
             { id: "contribute", label: "Help" },
           ].map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveTab(t.id)}
-              className={`flex-1 py-1.5 text-xs font-medium rounded-md ${
+              className={`shrink-0 px-3 py-1.5 text-xs font-semibold rounded-md transition ${
                 activeTab === t.id
-                  ? "bg-black dark:bg-white dark:text-black text-white"
+                  ? "bg-black text-white dark:bg-white dark:text-black"
                   : "text-slate-600 dark:text-slate-400"
               }`}
             >
