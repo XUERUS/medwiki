@@ -61,8 +61,10 @@ export default function LandingPage({
   return (
     <div className="space-y-12 pb-14 bg-white dark:bg-black text-black dark:text-white">
       {/* Hero Section: Black, White & Red */}
-      <section className="bg-black text-white py-16 sm:py-22 px-4 sm:px-6 border-b-4 border-red-600">
-        <div className="max-w-5xl mx-auto text-center space-y-6">
+      <section className="relative overflow-hidden bg-black text-white py-16 sm:py-22 px-4 sm:px-6 border-b-4 border-red-600">
+        <img src={`${import.meta.env.BASE_URL}banner.png`} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
+        <div className="absolute inset-0 bg-black/65 pointer-events-none" />
+        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black dark:bg-white dark:text-black/15 border border-black dark:border-white text-neutral-300 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-black dark:text-white" />
             Open-Source · AI & Search Optimized · CC BY-SA 4.0
@@ -79,9 +81,6 @@ export default function LandingPage({
             <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-none">
               MED<span className="text-black dark:text-white">WIKI</span>
             </h1>
-          <div className="max-w-3xl mx-auto">
-            <img src={`${import.meta.env.BASE_URL}banner.png`} alt="MedWiki Banner" className="w-full rounded-2xl border-2 border-red-600 shadow-2xl bg-white" />
-          </div>
           </div>
           <p className="max-w-2xl mx-auto text-sm sm:text-base text-neutral-300">
             The Free, Open-Source Medical Wikipedia. Dual-audience articles (
