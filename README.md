@@ -1,5 +1,7 @@
 # 🩺 MedWiki — Open-Source Medical Wikipedia
 
+![MedWiki Banner](public/banner.png)
+
 [![Live Website](https://img.shields.io/badge/Live%20Website-xuerus.github.io%2Fmedwiki-dc2626?style=for-the-badge)](https://xuerus.github.io/medwiki/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-000000?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Content: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-dc2626?style=for-the-badge)](https://creativecommons.org/licenses/by-sa/4.0/)
